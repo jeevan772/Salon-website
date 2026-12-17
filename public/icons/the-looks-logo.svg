@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="512" height="512" role="img" aria-label="THE LOOKS Unisex Salon">
+  <defs>
+    <path id="topArc" d="M 70,180 A 110,110 0 1,1 290,180" fill="none" />
+    <path id="botArc" d="M 60,180 A 120,120 0 0,0 300,180" fill="none" />
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D59B" />
+      <stop offset="50%" stop-color="#DFB775" />
+      <stop offset="100%" stop-color="#B88F4F" />
+    </linearGradient>
+  </defs>
+  <rect width="360" height="360" fill="#0B0B0C" rx="48" />
+  <circle cx="180" cy="180" r="172" fill="#050506" />
+  <circle cx="180" cy="180" r="166" fill="none" stroke="#FFFFFF" stroke-width="5.5" />
+  <circle cx="180" cy="180" r="153" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
+  <circle cx="180" cy="180" r="141" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="22 6 4 6" />
+  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="11">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">THE LOOKS</textPath>
+  </text>
+  <g transform="translate(180 120)" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M -82 4 C -56 4, -46 -13, -29 -7 C -15 -3, -12 9, 0 0 C 12 9, 15 -3, 29 -7 C 46 -13, 56 4, 82 4" />
+    <circle cx="0" cy="-11" r="3" fill="#DFB775" />
+  </g>
+  <text x="180" y="196" text-anchor="middle" fill="url(#goldGrad)" font-family="Cinzel, Georgia, serif" font-size="52" font-weight="700" letter-spacing="8">LOOKS</text>
+  <g transform="translate(180 236) scale(1 -1)" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round">
+    <path d="M -82 4 C -56 4, -46 -13, -29 -7 C -15 -3, -12 9, 0 0 C 12 9, 15 -3, 29 -7 C 46 -13, 56 4, 82 4" />
+    <circle cx="0" cy="-11" r="3" fill="#DFB775" />
+  </g>
+  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="8.5">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">UNISEX SALON</textPath>
+  </text>
+</svg>

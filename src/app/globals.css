@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0b0b0c;
+  --bg-charcoal: #151517;
+  --gold: #dfb775;
+  --gold-light: #f3d59b;
+  --gold-muted: #b88f4f;
+  --ivory: #f5f2eb;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* overflow-x: clip preserves position: sticky across all browsers */
+body {
+  overflow-x: clip;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 0%, #1d1b18 0%, #0b0b0c 55%, #050506 100%);
+  color: var(--ivory);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-cinzel), var(--font-gurmukhi), Georgia, serif;
+}
+
+.font-ui {
+  font-family: var(--font-montserrat), var(--font-gurmukhi), system-ui, sans-serif;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f3d59b 0%, #dfb775 45%, #b88f4f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-pb {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Prevent iOS auto-zoom when focusing form inputs */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

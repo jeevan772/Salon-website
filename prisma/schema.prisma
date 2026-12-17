@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Local dev default: SQLite
+  // Production (Vercel/Neon/Supabase): switch provider to "postgresql"
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Service {
+  id          String    @id @default(cuid())
+  category    String    // "HAIR" | "GROOMING" | "SKIN" | "BRIDAL"
+  nameEn      String
+  namePa      String
+  descEn      String
+  descPa      String
+  priceInr    Int
+  durationMin Int
+  featured    Boolean   @default(false)
+  active      Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([active, sortOrder])
+  @@index([category])
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  refCode     String   @unique
+  clientName  String
+  phone       String
+  date        String   // YYYY-MM-DD (IST salon date)
+  timeSlot    String   // e.g. "11:30 AM"
+  stylistNote String?
+  status      String   @default("PENDING") // PENDING | CONFIRMED | COMPLETED | CANCELLED
+  serviceId   String
+  service     Service  @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  priceInr    Int      // Server-side price snapshot at booking time
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([date, timeSlot, status])
+  @@index([status, createdAt])
+}

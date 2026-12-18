@@ -59,7 +59,9 @@ export const copy = {
       date: "Preferred Date",
       time: "Time Slot",
       slotFull: "Full",
+      slotPast: "Passed",
       slotLeft: "left",
+      noSlotsAvailable: "All slots for this date are full or have passed. Please choose another date.",
       checkingSlots: "Checking availability...",
       note: "Hair / Style Notes (optional)",
       notePlaceholder: "Fade style, color shade, bridal timing, etc.",
@@ -76,9 +78,9 @@ export const copy = {
       errGeneric: "Could not save booking. Please try again.",
     },
     footer: {
-      tagline:
-        "Crafted in obsidian & champagne gold. Appointments & walk-ins welcome.",
+      tagline: "Style That Speaks, Confidence That Stays.",
       call: "Call Salon",
+      directions: "Directions",
       whatsapp: "WhatsApp",
       admin: "Staff Admin Panel",
     },
@@ -143,7 +145,9 @@ export const copy = {
       date: "ਤਾਰੀਖ",
       time: "ਸਮਾਂ ਚੁਣੋ",
       slotFull: "ਭਰਿਆ",
+      slotPast: "ਲੰਘ ਗਿਆ",
       slotLeft: "ਬਾਕੀ",
+      noSlotsAvailable: "ਇਸ ਤਾਰੀਖ ਦੇ ਸਾਰੇ ਸਲਾਟ ਭਰ ਚੁੱਕੇ ਹਨ ਜਾਂ ਲੰਘ ਗਏ ਹਨ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਤਾਰੀਖ ਚੁਣੋ।",
       checkingSlots: "ਸਲਾਟ ਚੈੱਕ ਹੋ ਰਹੇ ਹਨ...",
       note: "ਕੋਈ ਖਾਸ ਨੋਟ (ਵਿਕਲਪਿਕ)",
       notePlaceholder: "ਹੇਅਰ ਸਟਾਈਲ, ਕਲਰ ਸ਼ੇਡ ਜਾਂ ਬ੍ਰਾਈਡਲ ਟਾਈਮਿੰਗ...",
@@ -160,9 +164,9 @@ export const copy = {
       errGeneric: "ਬੁਕਿੰਗ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     },
     footer: {
-      tagline:
-        "ਕਲਾਸਿਕ ਬਲੈਕ ਅਤੇ ਗੋਲਡ ਅਨੁਭਵ। ਅਪਾਇੰਟਮੈਂਟ ਅਤੇ ਵਾਕ-ਇਨ ਦੋਵੇਂ ਉਪਲਬਧ ਹਨ।",
+      tagline: "ਸਟਾਈਲ ਜੋ ਬੋਲੇ, ਆਤਮ-ਵਿਸ਼ਵਾਸ ਜੋ ਟਿਕੇ।",
       call: "ਕਾਲ ਕਰੋ",
+      directions: "ਲੋਕੇਸ਼ਨ",
       whatsapp: "WhatsApp",
       admin: "ਐਡਮਿਨ ਪੈਨਲ",
     },

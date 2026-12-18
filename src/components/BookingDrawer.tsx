@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
 import {
   TIME_SLOTS,
+  getInitialBookingDateIST,
   getSalonConfig,
   getTodayIsoIST,
+  isTimeSlotPastIST,
+  isValidIsoDate,
   sanitizeDigits,
 } from "@/lib/constants";
 import { copy } from "@/lib/translations";
@@ -43,28 +46,36 @@ export function BookingDrawer({
   const [clientName, setClientName] = useState("");
   const [phone, setPhone] = useState("");
   const [serviceId, setServiceId] = useState("");
-  const [date, setDate] = useState(minDate);
-  const [timeSlot, setTimeSlot] = useState<string>(TIME_SLOTS[1]);
+  const [date, setDate] = useState("");
+  const [timeSlot, setTimeSlot] = useState<string>("");
   const [stylistNote, setStylistNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [confirmed, setConfirmed] = useState<ConfirmedBooking | null>(null);
 
-  // Live slot availability counts from backend (zero PII)
+  // Live slot availability counts & server IST past slots (zero PII)
   const [slotCounts, setSlotCounts] = useState<Record<string, number>>({});
+  const [serverPastSlots, setServerPastSlots] = useState<string[] | null>(null);
   const [maxPerSlot, setMaxPerSlot] = useState(2);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
-  // Sync selected service whenever drawer opens
+  // Sync preselected service & initial valid IST date ONLY when drawer opens / props change
+  // (Leaving `serviceId` out of deps stops the dropdown from snapping back after user picks a service.)
   useEffect(() => {
     if (!open) return;
     setError("");
+    const today = getTodayIsoIST();
+    setDate((curr) =>
+      curr && isValidIsoDate(curr) && curr >= today ? curr : getInitialBookingDateIST()
+    );
     if (preselectedServiceId && services.some((s) => s.id === preselectedServiceId)) {
       setServiceId(preselectedServiceId);
-    } else if (services.length > 0 && !services.some((s) => s.id === serviceId)) {
-      setServiceId(services[0].id);
+    } else {
+      setServiceId((curr) =>
+        services.some((s) => s.id === curr) ? curr : services[0]?.id ?? ""
+      );
     }
-  }, [open, preselectedServiceId, services, serviceId]);
+  }, [open, preselectedServiceId, services]);
 
   // Lock background page scroll + handle Escape key while drawer is open
   useEffect(() => {
@@ -81,28 +92,64 @@ export function BookingDrawer({
     };
   }, [open, onClose]);
 
-  // Fetch live slot availability when open or date changes
+  // Fetch live slot availability when open, date changes, or user starts a new booking
   useEffect(() => {
-    if (!open || !date) return;
+    if (!open || !date || confirmed) return;
     let cancelled = false;
     setLoadingSlots(true);
+    setSlotCounts({});
+    setServerPastSlots(null);
+
     fetch(`/api/availability?date=${encodeURIComponent(date)}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (cancelled || !data) return;
         setSlotCounts(data.counts || {});
+        if (Array.isArray(data.pastSlots)) {
+          setServerPastSlots(data.pastSlots);
+        }
         if (typeof data.maxPerSlot === "number") setMaxPerSlot(data.maxPerSlot);
       })
       .catch(() => {
-        // Non-blocking fallback
+        // Non-blocking fallback to client IST check
       })
       .finally(() => {
         if (!cancelled) setLoadingSlots(false);
       });
+
     return () => {
       cancelled = true;
     };
   }, [open, date, confirmed]);
+
+  const isSlotPast = useCallback(
+    (slot: string) =>
+      serverPastSlots !== null
+        ? serverPastSlots.includes(slot)
+        : date
+        ? isTimeSlotPastIST(date, slot)
+        : false,
+    [serverPastSlots, date]
+  );
+
+  const isSlotFull = useCallback(
+    (slot: string) => (slotCounts[slot] ?? 0) >= maxPerSlot,
+    [slotCounts, maxPerSlot]
+  );
+
+  const availableSlots = useMemo(
+    () => (date ? TIME_SLOTS.filter((slot) => !isSlotPast(slot) && !isSlotFull(slot)) : []),
+    [date, isSlotPast, isSlotFull]
+  );
+
+  // Auto-select the first open slot if current slot is empty, full, or already passed
+  useEffect(() => {
+    if (!open || confirmed || !date) return;
+    setTimeSlot((curr) => {
+      if (curr && availableSlots.includes(curr)) return curr;
+      return availableSlots[0] ?? "";
+    });
+  }, [open, confirmed, date, availableSlots]);
 
   const selectedService = services.find((s) => s.id === serviceId);
 
@@ -124,6 +171,11 @@ export function BookingDrawer({
 
     if (!serviceId) {
       setError(t.noServices);
+      return;
+    }
+
+    if (!timeSlot || isSlotPast(timeSlot) || isSlotFull(timeSlot)) {
+      setError(t.noSlotsAvailable);
       return;
     }
 
@@ -168,6 +220,10 @@ export function BookingDrawer({
     setPhone("");
     setStylistNote("");
     setError("");
+    const today = getTodayIsoIST();
+    setDate((curr) =>
+      curr && isValidIsoDate(curr) && curr >= today ? curr : getInitialBookingDateIST()
+    );
   };
 
   const handleClose = () => {
@@ -379,27 +435,41 @@ export function BookingDrawer({
                     <select
                       id="booking-time"
                       value={timeSlot}
+                      disabled={availableSlots.length === 0}
                       onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full min-w-0 rounded-xl border border-white/15 bg-[#151517] px-3 py-3 text-sm text-white outline-none transition focus:border-[#DFB775]"
+                      className="w-full min-w-0 rounded-xl border border-white/15 bg-[#151517] px-3 py-3 text-sm text-white outline-none transition focus:border-[#DFB775] disabled:opacity-60"
                     >
+                      {availableSlots.length === 0 && (
+                        <option value="">{t.slotFull}</option>
+                      )}
                       {TIME_SLOTS.map((slot) => {
                         const used = slotCounts[slot] ?? 0;
                         const remaining = Math.max(0, maxPerSlot - used);
+                        const isPast = isSlotPast(slot);
                         const isFull = remaining === 0;
+                        const label = isPast
+                          ? ` (${t.slotPast})`
+                          : isFull
+                          ? ` (${t.slotFull})`
+                          : used > 0
+                          ? ` (${remaining} ${t.slotLeft})`
+                          : "";
                         return (
-                          <option key={slot} value={slot} disabled={isFull}>
+                          <option key={slot} value={slot} disabled={isPast || isFull}>
                             {slot}
-                            {isFull
-                              ? ` (${t.slotFull})`
-                              : used > 0
-                              ? ` (${remaining} ${t.slotLeft})`
-                              : ""}
+                            {label}
                           </option>
                         );
                       })}
                     </select>
                   </div>
                 </div>
+
+                {!loadingSlots && date && availableSlots.length === 0 && (
+                  <p className="rounded-xl border border-[#DFB775]/35 bg-[#DFB775]/10 px-3 py-2.5 text-xs text-[#F3D59B]">
+                    {t.noSlotsAvailable}
+                  </p>
+                )}
 
                 <div>
                   <label
@@ -429,7 +499,7 @@ export function BookingDrawer({
                 )}
 
                 <button
-                  disabled={submitting}
+                  disabled={submitting || !timeSlot || availableSlots.length === 0}
                   type="submit"
                   className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#DFB775] py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#0B0B0C] transition hover:bg-[#F3D59B] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 >

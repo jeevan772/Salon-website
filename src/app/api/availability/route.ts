@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { TIME_SLOTS, getMaxChairsPerSlot } from "@/lib/constants";
+import {
+  TIME_SLOTS,
+  getMaxChairsPerSlot,
+  isTimeSlotPastIST,
+  isValidIsoDate,
+} from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -8,8 +13,11 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const date = searchParams.get("date") ?? "";
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    return NextResponse.json({ error: "Invalid date format (YYYY-MM-DD)" }, { status: 400 });
+  if (!isValidIsoDate(date)) {
+    return NextResponse.json(
+      { error: "Invalid date format (YYYY-MM-DD)" },
+      { status: 400 }
+    );
   }
 
   try {
@@ -33,7 +41,9 @@ export async function GET(req: Request) {
       counts[row.timeSlot] = row._count.id;
     }
 
-    return NextResponse.json({ date, counts, maxPerSlot });
+    const pastSlots = TIME_SLOTS.filter((slot) => isTimeSlotPastIST(date, slot));
+
+    return NextResponse.json({ date, counts, pastSlots, maxPerSlot });
   } catch (error) {
     console.error("GET /api/availability failed:", error);
     return NextResponse.json({ error: "Could not load availability" }, { status: 500 });

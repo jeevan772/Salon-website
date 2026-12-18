@@ -76,7 +76,7 @@ export function SignatureLooks({ lang }: { lang: Lang }) {
     offset: ["start start", "end end"],
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], [0, -maxShift]);
+  const x = useTransform(scrollYProgress, [0, 1], [0, maxShift]);
   const barScaleX = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
   const t = copy[lang].gallery;
 
@@ -113,7 +113,7 @@ export function SignatureLooks({ lang }: { lang: Lang }) {
         <motion.div
           ref={trackRef}
           style={{ x }}
-          className="flex w-max gap-5 px-5 will-change-transform sm:gap-8 sm:px-10 lg:px-16"
+          className="flex w-max flex-row-reverse gap-5 self-end px-5 will-change-transform sm:gap-8 sm:px-10 lg:px-16"
         >
           {LOOK_CARDS.map((card) => (
             <article

@@ -23,7 +23,7 @@ import {
   BOOKING_STATUSES,
   SERVICE_CATEGORIES,
   csvEscape,
-  sanitizeDigits,
+  normalizeWhatsAppDigits,
 } from "@/lib/constants";
 import type { AdminStats, BookingRecord, ServiceItem } from "@/lib/types";
 
@@ -99,8 +99,13 @@ export default function AdminPage() {
       }
 
       if (!bRes.ok || !sRes.ok) {
-        setAuthed(true);
-        setBanner({ kind: "error", msg: "Could not load dashboard data. Check DB setup." });
+        const errData = await (!bRes.ok ? bRes : sRes).json().catch(() => ({}));
+        const msg = errData.error || "Could not load dashboard data. Check DB setup.";
+        if (isRefresh) {
+          setBanner({ kind: "error", msg });
+        } else {
+          setLoginError(msg);
+        }
         return;
       }
 
@@ -120,6 +125,15 @@ export default function AdminPage() {
   useEffect(() => {
     loadAll(false);
   }, [loadAll]);
+
+  useEffect(() => {
+    if (!editorOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setEditorOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [editorOpen]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -235,8 +249,7 @@ export default function AdminPage() {
   }, [bookings, query, statusFilter]);
 
   const buildWhatsAppLink = (b: BookingRecord) => {
-    const digits = sanitizeDigits(b.phone);
-    const full = digits.length === 10 ? `91${digits}` : digits;
+    const full = normalizeWhatsAppDigits(b.phone);
     const msg = encodeURIComponent(
       `Hi ${b.clientName}, your THE LOOKS appointment (${b.refCode}) for ${b.service.nameEn} on ${b.date} at ${b.timeSlot} is ${b.status}.`
     );
@@ -827,6 +840,9 @@ export default function AdminPage() {
       {/* Add/Edit Service Modal */}
       {editorOpen && (
         <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setEditorOpen(false);
+          }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"

@@ -13,8 +13,8 @@ export function DiagonalMarquee() {
     offset: ["start end", "end start"],
   });
 
-  const xTop = useTransform(scrollYProgress, [0, 1], ["-14%", "8%"]);
-  const xBottom = useTransform(scrollYProgress, [0, 1], ["8%", "-16%"]);
+  const xTop = useTransform(scrollYProgress, [0, 1], ["-14%", "0%"]);
+  const xBottom = useTransform(scrollYProgress, [0, 1], ["-22%", "0%"]);
 
   return (
     <section
@@ -35,7 +35,7 @@ export function DiagonalMarquee() {
           style={{ x: xTop }}
           className="font-display whitespace-nowrap text-xs font-bold tracking-[0.24em] text-[#0B0B0C] will-change-transform sm:text-sm md:text-base"
         >
-          {MARQUEE_TEXT.repeat(5)}
+          {MARQUEE_TEXT.repeat(6)}
         </motion.div>
       </div>
 
@@ -47,7 +47,7 @@ export function DiagonalMarquee() {
           style={{ x: xBottom }}
           className="font-display whitespace-nowrap text-xs font-semibold tracking-[0.26em] text-[#DFB775] will-change-transform sm:text-sm md:text-base"
         >
-          {MARQUEE_TEXT.repeat(5)}
+          {MARQUEE_TEXT.repeat(6)}
         </motion.div>
       </div>
     </section>

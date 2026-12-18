@@ -26,7 +26,7 @@ import { StatsStrip } from "./StatsStrip";
 import { CraftShowcase } from "./CraftShowcase";
 import { ServicesMenu } from "./ServicesMenu";
 import { BookingDrawer } from "./BookingDrawer";
-import { getSalonConfig, sanitizeDigits } from "@/lib/constants";
+import { getSalonConfig, normalizeWhatsAppDigits } from "@/lib/constants";
 import { copy } from "@/lib/translations";
 import type { Lang, ServiceItem } from "@/lib/types";
 
@@ -253,13 +253,36 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
 
             <div className="space-y-2 text-xs text-white/65">
               <p>{lang === "pa" ? salon.hoursPa : salon.hoursEn}</p>
-              <p className="flex items-center justify-center gap-1.5 md:justify-end">
+              <a
+                href={salon.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-1.5 transition hover:text-[#DFB775] md:justify-end"
+              >
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-[#DFB775]" />
                 <span>{lang === "pa" ? salon.addressPa : salon.addressEn}</span>
+              </a>
+              <p className="flex items-center justify-center gap-1.5 text-white/80 md:justify-end">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#DFB775]" />
+                <a
+                  href={`tel:+${normalizeWhatsAppDigits(salon.phoneDisplay)}`}
+                  className="transition hover:text-[#DFB775]"
+                >
+                  {salon.phoneDisplay}
+                </a>
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-2 md:justify-end">
                 <a
-                  href={`tel:+${sanitizeDigits(salon.phoneDisplay)}`}
+                  href={salon.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/80 hover:border-[#DFB775] hover:text-[#DFB775]"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-[#DFB775]" />
+                  {t.footer.directions}
+                </a>
+                <a
+                  href={`tel:+${normalizeWhatsAppDigits(salon.phoneDisplay)}`}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/80 hover:border-[#DFB775] hover:text-[#DFB775]"
                 >
                   <Phone className="h-3.5 w-3.5 text-[#DFB775]" />

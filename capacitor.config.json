@@ -3,7 +3,7 @@
   "appName": "THE LOOKS Salon",
   "webDir": "public",
   "server": {
-    "url": "https://your-deployed-domain.vercel.app",
+    "url": "https://salon-website-ten-ashy.vercel.app",
     "cleartext": false,
     "androidScheme": "https"
   },

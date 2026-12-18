@@ -3,10 +3,12 @@ generator client {
 }
 
 datasource db {
-  // Local dev default: SQLite
-  // Production (Vercel/Neon/Supabase): switch provider to "postgresql"
-  provider = "sqlite"
+  // Production (Vercel / Neon / Prisma Postgres / Supabase / Railway)
+  provider = "postgresql"
   url      = env("DATABASE_URL")
+  // If using Neon via Vercel Marketplace, uncomment the line below so
+  // `prisma db push` / migrations use the direct (unpooled) connection:
+  // directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 model Service {

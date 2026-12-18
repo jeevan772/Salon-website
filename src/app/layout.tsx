@@ -1,28 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Montserrat, Noto_Sans_Gurmukhi } from "next/font/google";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import "./globals.css";
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
-const gurmukhi = Noto_Sans_Gurmukhi({
-  subsets: ["gurmukhi"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-gurmukhi",
-  display: "swap",
-});
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&display=swap";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -57,10 +38,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${cinzel.variable} ${montserrat.variable} ${gurmukhi.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+      </head>
       <body className="font-ui antialiased selection:bg-[#DFB775] selection:text-[#0B0B0C]">
         {children}
         <ServiceWorkerRegistrar />

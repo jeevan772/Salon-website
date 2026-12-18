@@ -7,6 +7,9 @@
   --gold-light: #f3d59b;
   --gold-muted: #b88f4f;
   --ivory: #f5f2eb;
+  --font-cinzel: "Cinzel";
+  --font-montserrat: "Montserrat";
+  --font-gurmukhi: "Noto Sans Gurmukhi";
 }
 
 @media (prefers-reduced-motion: no-preference) {

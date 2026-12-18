@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import "./globals.css";
 
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-ui antialiased selection:bg-[#DFB775] selection:text-[#0B0B0C]">
         {children}
         <ServiceWorkerRegistrar />
+        <SpeedInsights />
       </body>
     </html>
   );

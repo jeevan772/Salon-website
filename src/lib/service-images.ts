@@ -2,13 +2,11 @@ import type { ServiceItem } from "./types";
 
 export const STUDIO_INTERIOR_IMAGE = "/images/salon-interior.jpg";
 
-/**
- * Maps a service to its real salon photo without requiring any database column.
- */
 export function getServiceImage(
   service: Pick<ServiceItem, "category" | "nameEn" | "imageUrl">
 ): string | undefined {
-  if (service.imageUrl) return service.imageUrl;
+  const custom = (service.imageUrl ?? "").trim();
+  if (custom) return custom;
 
   const cat = service.category.toUpperCase();
   const name = service.nameEn.toLowerCase();
@@ -36,13 +34,11 @@ export function getServiceImage(
   return undefined;
 }
 
-/**
- * Picks optimal object-position so faces/hairstyles/nails are centered cleanly.
- */
 export function getServiceImagePosition(imageUrl: string): string {
   if (imageUrl.includes("luxury-nails")) return "object-center";
   if (imageUrl.includes("salon-interior")) return "object-center";
   if (imageUrl.includes("gold-facial")) return "object-[50%_22%]";
   if (imageUrl.includes("royal-grooming")) return "object-[50%_20%]";
-  return "object-[50%_18%]";
+  if (imageUrl.includes("hair-blowout")) return "object-[50%_18%]";
+  return "object-center";
 }

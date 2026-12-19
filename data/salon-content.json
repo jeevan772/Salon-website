@@ -1,0 +1,214 @@
+{
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "salon": {
+    "name": "THE LOOKS",
+    "phoneDisplay": "+91 96131-22420",
+    "whatsappDigits": "919613122420",
+    "addressEn": "Devi Dwara Temple, Near D.A.V School, Jalalabad (W), Punjab, India",
+    "addressPa": "ਦੇਵੀ ਦਵਾਰਾ ਮੰਦਰ, ਡੀ.ਏ.ਵੀ. ਸਕੂਲ ਨੇੜੇ, ਜਲਾਲਾਬਾਦ (ਪੱਛਮ), ਪੰਜਾਬ",
+    "hoursEn": "Open Daily · 10:00 AM – 8:30 PM",
+    "hoursPa": "ਰੋਜ਼ਾਨਾ ਖੁੱਲ੍ਹਾ · ਸਵੇਰੇ 10:00 – ਰਾਤ 8:30",
+    "mapsUrl": "",
+    "taglineEn": "Style That Speaks, Confidence That Stays.",
+    "taglinePa": "ਸਟਾਈਲ ਜੋ ਬੋਲੇ, ਆਤਮ-ਵਿਸ਼ਵਾਸ ਜੋ ਟਿਕੇ।",
+    "announcementEn": "",
+    "announcementPa": "",
+    "studioEyebrowEn": "PREMIUM UNISEX STUDIO",
+    "studioEyebrowPa": "ਪ੍ਰੀਮੀਅਮ ਯੂਨੀਸੈਕਸ ਸਟੂਡੀਓ",
+    "studioTitleEn": "The Looks Luxury Salon Experience",
+    "studioTitlePa": "ਦ ਲੁੱਕਸ ਲਗਜ਼ਰੀ ਸੈਲੂਨ ਸਟੂਡੀਓ",
+    "studioDescEn": "Modern LED styling stations, hair wash lounge, and bridal grooming amenities right near Devi Dwara Temple & D.A.V School, Jalalabad (W).",
+    "studioDescPa": "ਆਧੁਨਿਕ LED ਮਿਰਰ ਸਟੇਸ਼ਨ, ਹੇਅਰ ਵਾਸ਼ ਲਾਂਜ ਅਤੇ ਬ੍ਰਾਈਡਲ ਗਰੂਮਿੰਗ ਸਹੂਲਤਾਂ — ਦੇਵੀ ਦਵਾਰਾ ਮੰਦਰ, ਡੀ.ਏ.ਵੀ. ਸਕੂਲ ਨੇੜੇ, ਜਲਾਲਾਬਾਦ (ਪੱਛਮ)।",
+    "studioImageUrl": "/images/salon-interior.jpg",
+    "beforeImageUrl": "",
+    "afterImageUrl": "",
+    "statsEn": [
+      {
+        "value": "4.9★",
+        "label": "Client Rating"
+      },
+      {
+        "value": "8+ Yrs",
+        "label": "Salon Craft"
+      },
+      {
+        "value": "100%",
+        "label": "Sanitized Tools"
+      },
+      {
+        "value": "Unisex",
+        "label": "Hair · Skin · Bridal"
+      }
+    ],
+    "statsPa": [
+      {
+        "value": "4.9★",
+        "label": "ਗਾਹਕ ਰੇਟਿੰਗ"
+      },
+      {
+        "value": "8+ ਸਾਲ",
+        "label": "ਤਜਰਬਾ"
+      },
+      {
+        "value": "100%",
+        "label": "ਸਾਫ਼-ਸੁਥਰੇ ਟੂਲਸ"
+      },
+      {
+        "value": "ਯੂਨੀਸੈਕਸ",
+        "label": "ਹੇਅਰ · ਸਕਿਨ · ਬ੍ਰਾਈਡਲ"
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "service-1",
+      "category": "HAIR",
+      "nameEn": "Signature Blowout & Layered Cut",
+      "namePa": "ਸਿਗਨੇਚਰ ਬਲੋ-ਆਊਟ ਤੇ ਲੇਅਰਡ ਕੱਟ",
+      "descEn": "Tailored consultation, wash, scalp massage, precision layered cut, and voluminous blowout styling.",
+      "descPa": "ਸਲਾਹ-ਮਸ਼ਵਰਾ, ਵਾਸ਼, ਸਕੈਲਪ ਮਸਾਜ, ਪਰਫੈਕਟ ਲੇਅਰਡ ਕੱਟ ਅਤੇ ਸ਼ਾਨਦਾਰ ਬਲੋ-ਆਊਟ ਸਟਾਈਲਿੰਗ।",
+      "priceInr": 799,
+      "durationMin": 45,
+      "featured": true,
+      "active": true,
+      "sortOrder": 1,
+      "imageUrl": "/images/hair-blowout.jpg"
+    },
+    {
+      "id": "service-2",
+      "category": "GROOMING",
+      "nameEn": "Royal Beard & Mustache Architecture",
+      "namePa": "ਰਾਇਲ ਬੀਅਰਡ ਅਤੇ ਮੁੱਛਾਂ ਦੀ ਸ਼ੇਪਿੰਗ",
+      "descEn": "Skin fade, precision mustache styling, hot-towel razor lining, beard oil, and matte clay finish.",
+      "descPa": "ਸਕਿਨ ਫੇਡ, ਰਾਇਲ ਮੁੱਛ ਸਟਾਈਲਿੰਗ, ਹਾਟ-ਟਾਵਲ ਰੇਜ਼ਰ ਲਾਈਨਿੰਗ ਅਤੇ ਬੀਅਰਡ ਆਇਲ ਫਿਨਿਸ਼।",
+      "priceInr": 599,
+      "durationMin": 40,
+      "featured": true,
+      "active": true,
+      "sortOrder": 2,
+      "imageUrl": "/images/royal-grooming.jpg"
+    },
+    {
+      "id": "service-3",
+      "category": "NAILS",
+      "nameEn": "Luxury Nail Art & Manicure",
+      "namePa": "ਲਗਜ਼ਰੀ ਨੇਲ ਆਰਟ ਅਤੇ ਮੈਨੀਕਿਊਰ",
+      "descEn": "Custom nail art, glossy French tips, cuticle care, gel finish, and relaxing hand massage.",
+      "descPa": "ਕਸਟਮ ਨੇਲ ਆਰਟ, ਫ੍ਰੈਂਚ ਟਿੱਪਸ, ਕਿਊਟੀਕਲ ਕੇਅਰ, ਜੈੱਲ ਫਿਨਿਸ਼ ਅਤੇ ਹੈਂਡ ਮਸਾਜ।",
+      "priceInr": 899,
+      "durationMin": 45,
+      "featured": true,
+      "active": true,
+      "sortOrder": 3,
+      "imageUrl": "/images/luxury-nails.jpg"
+    },
+    {
+      "id": "service-4",
+      "category": "HAIR",
+      "nameEn": "Balayage & Global Color Couture",
+      "namePa": "ਬੈਲੇਯਾਜ ਅਤੇ ਗਲੋਬਲ ਹੇਅਰ ਕਲਰ",
+      "descEn": "Ammonia-free dimension, gloss toner, and bond-protect treatment.",
+      "descPa": "ਅਮੋਨੀਆ-ਫ੍ਰੀ ਨੈਚੁਰਲ ਸ਼ੇਡ, ਗਲੌਸ ਟੋਨਰ ਅਤੇ ਹੇਅਰ-ਪ੍ਰੋਟੈਕਟ ਟ੍ਰੀਟਮੈਂਟ।",
+      "priceInr": 3499,
+      "durationMin": 150,
+      "featured": true,
+      "active": true,
+      "sortOrder": 4,
+      "imageUrl": ""
+    },
+    {
+      "id": "service-5",
+      "category": "HAIR",
+      "nameEn": "Keratin Smooth & Frizz Control",
+      "namePa": "ਕੇਰਾਟਿਨ ਸਮੂਥ ਅਤੇ ਫ੍ਰੀਜ਼ ਕੰਟਰੋਲ",
+      "descEn": "Deep mirror-shine restoration lasting ~3–5 months depending on hair type.",
+      "descPa": "ਡੂੰਘੀ ਚਮਕ ਤੇ ਸਮੂਥਨੈੱਸ, ਵਾਲਾਂ ਦੀ ਕਿਸਮ ਮੁਤਾਬਕ ਲਗਭਗ 3–5 ਮਹੀਨੇ ਅਸਰ।",
+      "priceInr": 4499,
+      "durationMin": 180,
+      "featured": false,
+      "active": true,
+      "sortOrder": 5,
+      "imageUrl": ""
+    },
+    {
+      "id": "service-6",
+      "category": "SKIN",
+      "nameEn": "24K Gold Radiance Ritual",
+      "namePa": "24K ਗੋਲਡ ਰੇਡੀਐਂਸ ਫੇਸ਼ੀਅਲ",
+      "descEn": "Deep cleanse, exfoliation, lymphatic massage, and luminous peel-off mask.",
+      "descPa": "ਡੀਪ ਕਲੀਨਜ਼, ਐਕਸਫੋਲੀਏਸ਼ਨ, ਮਸਾਜ ਅਤੇ ਗਲੋਇੰਗ ਗੋਲਡ ਮਾਸਕ।",
+      "priceInr": 1899,
+      "durationMin": 75,
+      "featured": true,
+      "active": true,
+      "sortOrder": 6,
+      "imageUrl": "/images/gold-facial.jpg"
+    },
+    {
+      "id": "service-7",
+      "category": "BRIDAL",
+      "nameEn": "HD Bridal / Groom Signature Look",
+      "namePa": "HD ਬ੍ਰਾਈਡਲ / ਗਰੂਮ ਸਿਗਨੇਚਰ ਲੁੱਕ",
+      "descEn": "Bespoke hairstyling, skin prep, draping, and camera-ready HD finish.",
+      "descPa": "ਕਸਟਮ ਹੇਅਰ ਸਟਾਈਲਿੰਗ, ਸਕਿਨ ਪ੍ਰੈਪ ਅਤੇ ਕੈਮਰਾ-ਰੈਡੀ HD ਫਿਨਿਸ਼।",
+      "priceInr": 12999,
+      "durationMin": 210,
+      "featured": true,
+      "active": true,
+      "sortOrder": 7,
+      "imageUrl": ""
+    }
+  ],
+  "signatureLooks": [
+    {
+      "id": "look-1",
+      "num": "01",
+      "titleEn": "Signature Blowout",
+      "titlePa": "ਸਿਗਨੇਚਰ ਬਲੋ-ਆਊਟ",
+      "tag": "HAIR COUTURE",
+      "imageUrl": "/images/hair-blowout.jpg",
+      "pos": "object-[50%_18%]",
+      "sortOrder": 1
+    },
+    {
+      "id": "look-2",
+      "num": "02",
+      "titleEn": "Royal Beard & Fade",
+      "titlePa": "ਰਾਇਲ ਬੀਅਰਡ ਤੇ ਫੇਡ",
+      "tag": "GROOMING",
+      "imageUrl": "/images/royal-grooming.jpg",
+      "pos": "object-[50%_20%]",
+      "sortOrder": 2
+    },
+    {
+      "id": "look-3",
+      "num": "03",
+      "titleEn": "Luxury Nail Art",
+      "titlePa": "ਲਗਜ਼ਰੀ ਨੇਲ ਆਰਟ",
+      "tag": "NAIL STUDIO",
+      "imageUrl": "/images/luxury-nails.jpg",
+      "pos": "object-center",
+      "sortOrder": 3
+    },
+    {
+      "id": "look-4",
+      "num": "04",
+      "titleEn": "The Looks Studio",
+      "titlePa": "ਦ ਲੁੱਕਸ ਸਟੂਡੀਓ",
+      "tag": "JALALABAD (W)",
+      "imageUrl": "/images/salon-interior.jpg",
+      "pos": "object-center",
+      "sortOrder": 4
+    },
+    {
+      "id": "look-5",
+      "num": "05",
+      "titleEn": "24K Gold Facial",
+      "titlePa": "24K ਗੋਲਡ ਫੇਸ਼ੀਅਲ",
+      "tag": "SKIN RITUAL",
+      "imageUrl": "/images/gold-facial.jpg",
+      "pos": "object-[50%_22%]",
+      "sortOrder": 5
+    }
+  ]
+}

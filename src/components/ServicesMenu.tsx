@@ -9,19 +9,19 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { getSalonConfig } from "@/lib/constants";
+import { resolveMapsUrl } from "@/lib/content-schema";
 import {
   STUDIO_INTERIOR_IMAGE,
   getServiceImage,
   getServiceImagePosition,
 } from "@/lib/service-images";
 import { copy } from "@/lib/translations";
-import type { Lang, ServiceItem } from "@/lib/types";
+import type { Lang, SalonInfo, ServiceItem } from "@/lib/types";
 
 interface ServicesMenuProps {
   lang: Lang;
   services: ServiceItem[];
-  dbReady: boolean;
+  salon: SalonInfo;
   onSelectService: (service?: ServiceItem) => void;
 }
 
@@ -37,13 +37,13 @@ const CATEGORIES = [
 export function ServicesMenu({
   lang,
   services,
-  dbReady: _dbReady,
+  salon,
   onSelectService,
 }: ServicesMenuProps) {
-  void _dbReady;
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("ALL");
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
+  const [studioImgFailed, setStudioImgFailed] = useState(false);
   const t = copy[lang].services;
-  const salon = getSalonConfig();
 
   const filtered =
     filter === "ALL" ? services : services.filter((s) => s.category === filter);
@@ -56,6 +56,15 @@ export function ServicesMenu({
     BRIDAL: t.bridal,
     NAILS: t.nails,
   };
+
+  const studioImgSrc =
+    !studioImgFailed && salon.studioImageUrl
+      ? salon.studioImageUrl
+      : STUDIO_INTERIOR_IMAGE;
+  const mapsUrl = resolveMapsUrl(salon);
+  const studioEyebrow = lang === "pa" ? salon.studioEyebrowPa : salon.studioEyebrowEn;
+  const studioTitle = lang === "pa" ? salon.studioTitlePa : salon.studioTitleEn;
+  const studioDesc = lang === "pa" ? salon.studioDescPa : salon.studioDescEn;
 
   return (
     <section
@@ -95,14 +104,6 @@ export function ServicesMenu({
         </div>
       </div>
 
-      {/* Database notice hidden intentionally while running in direct WhatsApp booking mode */}
-      {/* {!dbReady && (
-        <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-[#DFB775]/30 bg-[#DFB775]/10 px-4 py-3 text-xs text-[#F3D59B] backdrop-blur-sm sm:text-sm">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#DFB775]" aria-hidden="true" />
-          <p>{t.setupBanner}</p>
-        </div>
-      )} */}
-
       {filtered.length === 0 ? (
         <div className="luxury-card rounded-2xl border border-white/10 p-10 text-center text-sm text-white/55">
           {t.empty}
@@ -110,8 +111,12 @@ export function ServicesMenu({
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2">
           {filtered.map((s, idx) => {
-            const imageUrl = getServiceImage(s);
-            const imagePos = imageUrl ? getServiceImagePosition(imageUrl) : "object-center";
+            const candidateImg = getServiceImage(s);
+            const imageUrl =
+              candidateImg && !brokenImages[s.id] ? candidateImg : undefined;
+            const imagePos = imageUrl
+              ? getServiceImagePosition(imageUrl)
+              : "object-center";
             const title = lang === "pa" ? s.namePa : s.nameEn;
             const desc = lang === "pa" ? s.descPa : s.descEn;
 
@@ -124,7 +129,6 @@ export function ServicesMenu({
                 transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.25) }}
                 className="luxury-card group relative flex overflow-hidden rounded-2xl border border-[#DFB775]/25 transition duration-300 hover:-translate-y-0.5 hover:border-[#DFB775]/65"
               >
-                {/* Top subtle gold shimmer accent on hover */}
                 <span
                   className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[1px] bg-gradient-to-r from-transparent via-[#F6DCA7]/60 to-transparent opacity-0 transition duration-300 group-hover:opacity-100"
                   aria-hidden="true"
@@ -137,9 +141,12 @@ export function ServicesMenu({
                       alt={title}
                       loading={idx < 6 ? "eager" : "lazy"}
                       decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setBrokenImages((prev) => ({ ...prev, [s.id]: true }))
+                      }
                       className={`h-full w-full object-cover ${imagePos} transition duration-700 group-hover:scale-[1.06]`}
                     />
-                    {/* Seamless obsidian edge fade blending photo into card */}
                     <div
                       className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-[#141315]/95"
                       aria-hidden="true"
@@ -208,7 +215,6 @@ export function ServicesMenu({
         </div>
       )}
 
-      {/* Real Salon Interior Showcase Card right inside Salon Services */}
       <motion.article
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -218,10 +224,12 @@ export function ServicesMenu({
       >
         <div className="relative h-56 w-full shrink-0 overflow-hidden bg-[#0B0B0C] sm:h-72 md:h-auto md:w-[370px] lg:w-[440px]">
           <img
-            src={STUDIO_INTERIOR_IMAGE}
-            alt={t.studioTitle}
+            src={studioImgSrc}
+            alt={studioTitle}
             loading="lazy"
             decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setStudioImgFailed(true)}
             className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
           />
           <div
@@ -238,13 +246,13 @@ export function ServicesMenu({
           <div>
             <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#DFB775] sm:text-[11px]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {t.studioEyebrow}
+              {studioEyebrow}
             </p>
             <h3 className="font-display mt-2 text-xl font-bold tracking-wide text-white sm:text-2xl lg:text-3xl">
-              {t.studioTitle}
+              {studioTitle}
             </h3>
             <p className="mt-2.5 max-w-xl text-xs leading-relaxed text-white/70 sm:text-sm">
-              {t.studioDesc}
+              {studioDesc}
             </p>
             <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[#F3D59B]">
               <Clock className="h-3 w-3 text-[#DFB775]" aria-hidden="true" />
@@ -261,7 +269,7 @@ export function ServicesMenu({
               {t.studioCta}
             </button>
             <a
-              href={salon.mapsUrl}
+              href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB775]/50 bg-[#0b0b0c]/40 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3D59B] backdrop-blur-sm transition hover:border-[#F6DCA7] hover:bg-[#DFB775]/15"

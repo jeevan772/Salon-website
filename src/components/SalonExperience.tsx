@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-// import Link from "next/link"; // Admin panel paused — uncomment when needed
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   AnimatePresence,
   MotionConfig,
@@ -15,7 +15,7 @@ import {
   Menu,
   MessageCircle,
   Phone,
-  // ShieldCheck, // Admin panel paused — uncomment when needed
+  ShieldCheck,
   X,
 } from "lucide-react";
 import { LooksLogo } from "./LooksLogo";
@@ -26,16 +26,16 @@ import { StatsStrip } from "./StatsStrip";
 import { CraftShowcase } from "./CraftShowcase";
 import { ServicesMenu } from "./ServicesMenu";
 import { BookingDrawer } from "./BookingDrawer";
-import { getSalonConfig, normalizeWhatsAppDigits } from "@/lib/constants";
+import { normalizeWhatsAppDigits } from "@/lib/constants";
+import { resolveMapsUrl } from "@/lib/content-schema";
 import { copy } from "@/lib/translations";
-import type { Lang, ServiceItem } from "@/lib/types";
+import type { Lang, SalonContent, ServiceItem } from "@/lib/types";
 
 interface SalonExperienceProps {
-  services: ServiceItem[];
-  dbReady: boolean;
+  content: SalonContent;
 }
 
-export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
+export function SalonExperience({ content }: SalonExperienceProps) {
   const [lang, setLang] = useState<Lang>("en");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -45,7 +45,24 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30 });
   const t = copy[lang];
-  const salon = getSalonConfig();
+  const salon = content.salon;
+  const mapsUrl = resolveMapsUrl(salon);
+
+  const activeServices = useMemo(
+    () =>
+      content.services
+        .filter((s) => s.active)
+        .sort((a, b) => a.sortOrder - b.sortOrder),
+    [content.services]
+  );
+
+  const sortedLooks = useMemo(
+    () => [...content.signatureLooks].sort((a, b) => a.sortOrder - b.sortOrder),
+    [content.signatureLooks]
+  );
+
+  const announcement =
+    lang === "pa" ? salon.announcementPa || salon.announcementEn : salon.announcementEn;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -65,14 +82,12 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-[100dvh] w-full">
-        {/* Global Gold Scroll Progress Bar */}
         <motion.div
           style={{ scaleX }}
           className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#B88F4F] via-[#F3D59B] to-[#DFB775]"
           aria-hidden="true"
         />
 
-        {/* Responsive Sticky Header (Tested cleanly down to 320px width) */}
         <header
           className={`safe-pt fixed left-0 right-0 top-[3px] z-40 border-b transition-colors duration-300 ${
             scrolled
@@ -85,7 +100,13 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
               <LooksLogo className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
               <div className="min-w-0 leading-none">
                 <span className="font-display block whitespace-nowrap text-xs font-bold tracking-[0.06em] text-[#DFB775] min-[390px]:text-sm min-[390px]:tracking-[0.12em] sm:text-base sm:tracking-[0.2em]">
-                  <span className="hidden min-[440px]:inline">THE </span>LOOKS
+                  {salon.name.toUpperCase() === "THE LOOKS" ? (
+                    <>
+                      <span className="hidden min-[440px]:inline">THE </span>LOOKS
+                    </>
+                  ) : (
+                    salon.name
+                  )}
                 </span>
                 <span className="hidden text-[9px] tracking-[0.24em] text-white/70 min-[440px]:block">
                   UNISEX SALON
@@ -103,7 +124,6 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
               <a href="#services" className="transition hover:text-[#DFB775]">
                 {t.nav.services}
               </a>
-              {/* Admin Panel commented out — uncomment when database/admin is needed
               <Link
                 href="/admin"
                 className="flex items-center gap-1 transition hover:text-[#DFB775]"
@@ -111,7 +131,6 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 {t.nav.admin}
               </Link>
-              */}
             </nav>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
@@ -131,7 +150,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
               <button
                 type="button"
                 onClick={() => openBooking()}
-                className="cursor-pointer whitespace-nowrap rounded-full bg-[#DFB775] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#0B0B0C] transition hover:bg-[#F3D59B] active:scale-[0.98] min-[390px]:px-3 min-[390px]:tracking-[0.14em] sm:px-4 sm:text-[11px] sm:tracking-[0.16em]"
+                className="gold-btn cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] transition active:scale-[0.98] min-[390px]:px-3 min-[390px]:tracking-[0.14em] sm:px-4 sm:text-[11px] sm:tracking-[0.16em]"
               >
                 <span className="min-[390px]:hidden">
                   {lang === "en" ? "Book" : "ਬੁੱਕ"}
@@ -152,7 +171,6 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
           </div>
         </header>
 
-        {/* Mobile Navigation Drawer (< md) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true">
@@ -206,7 +224,6 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                   >
                     {t.nav.services}
                   </a>
-                  {/* Admin Panel commented out — uncomment when database/admin is needed
                   <Link
                     href="/admin"
                     onClick={() => setMobileMenuOpen(false)}
@@ -215,13 +232,12 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                     <ShieldCheck className="h-4 w-4 text-[#DFB775]" />
                     {t.nav.admin}
                   </Link>
-                  */}
                 </nav>
 
                 <button
                   type="button"
                   onClick={() => openBooking()}
-                  className="mt-5 w-full cursor-pointer rounded-full bg-[#DFB775] py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#0B0B0C]"
+                  className="gold-btn mt-5 w-full cursor-pointer rounded-full py-3 text-xs font-bold uppercase tracking-[0.2em]"
                 >
                   {t.nav.book}
                 </button>
@@ -231,15 +247,26 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
         </AnimatePresence>
 
         <main>
-          <HeroScroll lang={lang} onBookClick={() => openBooking()} />
+          <HeroScroll
+            lang={lang}
+            announcement={announcement}
+            onBookClick={() => openBooking()}
+          />
           <DiagonalMarquee />
-          <SignatureLooks lang={lang} />
-          <StatsStrip lang={lang} />
-          <CraftShowcase lang={lang} />
+          <SignatureLooks lang={lang} looks={sortedLooks} />
+          <StatsStrip
+            lang={lang}
+            stats={lang === "pa" ? salon.statsPa : salon.statsEn}
+          />
+          <CraftShowcase
+            lang={lang}
+            beforeImageUrl={salon.beforeImageUrl}
+            afterImageUrl={salon.afterImageUrl}
+          />
           <ServicesMenu
             lang={lang}
-            services={services}
-            dbReady={dbReady}
+            services={activeServices}
+            salon={salon}
             onSelectService={(service) => openBooking(service)}
           />
         </main>
@@ -253,7 +280,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                   {salon.name}
                 </h4>
                 <p className="mt-1 max-w-sm text-xs text-white/55">
-                  {t.footer.tagline}
+                  {lang === "pa" ? salon.taglinePa : salon.taglineEn}
                 </p>
               </div>
             </div>
@@ -261,7 +288,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
             <div className="space-y-2 text-xs text-white/65">
               <p>{lang === "pa" ? salon.hoursPa : salon.hoursEn}</p>
               <a
-                href={salon.mapsUrl}
+                href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 transition hover:text-[#DFB775] md:justify-end"
@@ -280,7 +307,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-2 md:justify-end">
                 <a
-                  href={salon.mapsUrl}
+                  href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/80 hover:border-[#DFB775] hover:text-[#DFB775]"
@@ -304,7 +331,6 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                   <MessageCircle className="h-3.5 w-3.5" />
                   {t.footer.whatsapp}
                 </a>
-                {/* Admin Panel commented out — uncomment when database/admin is needed
                 <Link
                   href="/admin"
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/65 hover:border-[#DFB775] hover:text-white"
@@ -312,7 +338,6 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                   <ShieldCheck className="h-3.5 w-3.5" />
                   {t.footer.admin}
                 </Link>
-                */}
               </div>
             </div>
           </div>
@@ -322,8 +347,9 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
           lang={lang}
-          services={services}
-          dbReady={dbReady}
+          services={activeServices}
+          salon={salon}
+          dbReady={false}
           preselectedServiceId={selectedServiceId}
         />
       </div>

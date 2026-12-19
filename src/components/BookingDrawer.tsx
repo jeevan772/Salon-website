@@ -6,20 +6,20 @@ import { CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
 import {
   TIME_SLOTS,
   getInitialBookingDateIST,
-  getSalonConfig,
   getTodayIsoIST,
   isTimeSlotPastIST,
   isValidIsoDate,
   sanitizeDigits,
 } from "@/lib/constants";
 import { copy } from "@/lib/translations";
-import type { Lang, ServiceItem } from "@/lib/types";
+import type { Lang, SalonInfo, ServiceItem } from "@/lib/types";
 
 interface BookingDrawerProps {
   open: boolean;
   onClose: () => void;
   lang: Lang;
   services: ServiceItem[];
+  salon: SalonInfo;
   dbReady?: boolean;
   preselectedServiceId?: string;
 }
@@ -40,11 +40,11 @@ export function BookingDrawer({
   onClose,
   lang,
   services,
-  dbReady = true,
+  salon,
+  dbReady = false,
   preselectedServiceId,
 }: BookingDrawerProps) {
   const t = copy[lang].booking;
-  const salon = getSalonConfig();
   const minDate = getTodayIsoIST();
 
   const [clientName, setClientName] = useState("");

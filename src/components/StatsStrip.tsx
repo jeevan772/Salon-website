@@ -2,17 +2,22 @@
 
 import { motion } from "framer-motion";
 import { copy } from "@/lib/translations";
-import type { Lang } from "@/lib/types";
+import type { Lang, StatItem } from "@/lib/types";
 
-export function StatsStrip({ lang }: { lang: Lang }) {
-  const stats = copy[lang].stats;
+interface StatsStripProps {
+  lang: Lang;
+  stats?: StatItem[];
+}
+
+export function StatsStrip({ lang, stats }: StatsStripProps) {
+  const items = stats && stats.length > 0 ? stats : copy[lang].stats;
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {stats.map((item, idx) => (
+        {items.map((item, idx) => (
           <motion.div
-            key={item.label}
+            key={`${item.value}-${item.label}-${idx}`}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}

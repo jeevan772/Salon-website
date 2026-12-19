@@ -4,6 +4,45 @@ export type ServiceCategory = "HAIR" | "GROOMING" | "SKIN" | "BRIDAL" | "NAILS";
 
 export type BookingStatus = "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED";
 
+export type ImagePosition =
+  | "object-center"
+  | "object-[50%_18%]"
+  | "object-[50%_20%]"
+  | "object-[50%_22%]"
+  | "object-top"
+  | "object-bottom";
+
+export interface StatItem {
+  value: string;
+  label: string;
+}
+
+export interface SalonInfo {
+  name: string;
+  phoneDisplay: string;
+  whatsappDigits: string;
+  addressEn: string;
+  addressPa: string;
+  hoursEn: string;
+  hoursPa: string;
+  mapsUrl: string;
+  taglineEn: string;
+  taglinePa: string;
+  announcementEn: string;
+  announcementPa: string;
+  studioEyebrowEn: string;
+  studioEyebrowPa: string;
+  studioTitleEn: string;
+  studioTitlePa: string;
+  studioDescEn: string;
+  studioDescPa: string;
+  studioImageUrl: string;
+  beforeImageUrl: string;
+  afterImageUrl: string;
+  statsEn: StatItem[];
+  statsPa: StatItem[];
+}
+
 export interface ServiceItem {
   id: string;
   category: string;
@@ -17,6 +56,32 @@ export interface ServiceItem {
   active: boolean;
   sortOrder: number;
   imageUrl?: string;
+}
+
+export interface LookCardItem {
+  id: string;
+  num: string;
+  titleEn: string;
+  titlePa: string;
+  tag: string;
+  imageUrl: string;
+  pos: ImagePosition;
+  sortOrder: number;
+}
+
+export interface SalonContent {
+  updatedAt: string;
+  salon: SalonInfo;
+  services: ServiceItem[];
+  signatureLooks: LookCardItem[];
+}
+
+export interface StorageMeta {
+  mode: "github" | "local" | "unconfigured";
+  repo: string;
+  branch: string;
+  path: string;
+  githubConfigured: boolean;
 }
 
 export interface BookingRecord {

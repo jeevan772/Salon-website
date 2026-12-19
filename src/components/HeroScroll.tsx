@@ -9,6 +9,7 @@ import type { Lang } from "@/lib/types";
 
 interface HeroScrollProps {
   lang: Lang;
+  announcement?: string;
   onBookClick: () => void;
 }
 
@@ -21,7 +22,7 @@ const MOTES = [
   { x: "90%", y: "52%", size: 3, depth: -150 },
 ];
 
-export function HeroScroll({ lang, onBookClick }: HeroScrollProps) {
+export function HeroScroll({ lang, announcement, onBookClick }: HeroScrollProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: wrapperRef,
@@ -60,6 +61,15 @@ export function HeroScroll({ lang, onBookClick }: HeroScrollProps) {
             progress={scrollYProgress}
           />
         ))}
+
+        {announcement && (
+          <motion.div
+            style={{ opacity: headlineOpacity }}
+            className="mb-4 max-w-[92vw] rounded-full border border-[#F6DCA7]/45 bg-[#DFB775]/14 px-4 py-1.5 text-center text-[11px] font-semibold tracking-[0.04em] text-[#F6DCA7] shadow-[0_0_24px_rgba(223,183,117,0.2)] backdrop-blur-md sm:mb-5 sm:text-xs"
+          >
+            {announcement}
+          </motion.div>
+        )}
 
         <motion.p
           style={{ opacity: headlineOpacity }}

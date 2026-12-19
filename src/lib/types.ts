@@ -1,6 +1,6 @@
 export type Lang = "en" | "pa";
 
-export type ServiceCategory = "HAIR" | "GROOMING" | "SKIN" | "BRIDAL";
+export type ServiceCategory = "HAIR" | "GROOMING" | "SKIN" | "BRIDAL" | "NAILS";
 
 export type BookingStatus = "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED";
 
@@ -16,6 +16,7 @@ export interface ServiceItem {
   featured: boolean;
   active: boolean;
   sortOrder: number;
+  imageUrl?: string;
 }
 
 export interface BookingRecord {

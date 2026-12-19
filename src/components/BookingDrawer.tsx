@@ -20,16 +20,19 @@ interface BookingDrawerProps {
   onClose: () => void;
   lang: Lang;
   services: ServiceItem[];
+  dbReady?: boolean;
   preselectedServiceId?: string;
 }
 
 interface ConfirmedBooking {
-  refCode: string;
+  refCode: string | null;
   serviceName: string;
   date: string;
   timeSlot: string;
   priceInr: number;
   clientName: string;
+  clientPhone: string;
+  note?: string;
 }
 
 export function BookingDrawer({
@@ -37,6 +40,7 @@ export function BookingDrawer({
   onClose,
   lang,
   services,
+  dbReady = true,
   preselectedServiceId,
 }: BookingDrawerProps) {
   const t = copy[lang].booking;
@@ -94,7 +98,7 @@ export function BookingDrawer({
 
   // Fetch live slot availability when open, date changes, or user starts a new booking
   useEffect(() => {
-    if (!open || !date || confirmed) return;
+    if (!open || !date || confirmed || !dbReady) return;
     let cancelled = false;
     setLoadingSlots(true);
     setSlotCounts({});
@@ -120,7 +124,7 @@ export function BookingDrawer({
     return () => {
       cancelled = true;
     };
-  }, [open, date, confirmed]);
+  }, [open, date, confirmed, dbReady]);
 
   const isSlotPast = useCallback(
     (slot: string) =>
@@ -179,6 +183,21 @@ export function BookingDrawer({
       return;
     }
 
+    if (!dbReady && selectedService) {
+      setConfirmed({
+        refCode: null,
+        serviceName:
+          lang === "pa" ? selectedService.namePa : selectedService.nameEn,
+        date,
+        timeSlot,
+        priceInr: selectedService.priceInr,
+        clientName: trimmedName,
+        clientPhone: phone.trim(),
+        note: stylistNote.trim() || undefined,
+      });
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await fetch("/api/bookings", {
@@ -206,6 +225,8 @@ export function BookingDrawer({
         timeSlot: data.booking.timeSlot,
         priceInr: data.booking.priceInr,
         clientName: data.booking.clientName,
+        clientPhone: phone.trim(),
+        note: stylistNote.trim() || undefined,
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : t.errGeneric);
@@ -237,7 +258,19 @@ export function BookingDrawer({
 
   const waText = confirmed
     ? encodeURIComponent(
-        `Hi ${salon.name}! Booking Ref: ${confirmed.refCode}\nName: ${confirmed.clientName}\nService: ${confirmed.serviceName}\nDate: ${confirmed.date} at ${confirmed.timeSlot}\nPrice: ₹${confirmed.priceInr}`
+        [
+          confirmed.refCode
+            ? `Hi ${salon.name}! Booking Ref: ${confirmed.refCode}`
+            : `Hi ${salon.name}! Appointment Request`,
+          `Name: ${confirmed.clientName}`,
+          `Phone: ${confirmed.clientPhone}`,
+          `Service: ${confirmed.serviceName}`,
+          `Date: ${confirmed.date} at ${confirmed.timeSlot}`,
+          `Price: ₹${confirmed.priceInr}`,
+          confirmed.note ? `Note: ${confirmed.note}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n")
       )
     : "";
 
@@ -286,14 +319,22 @@ export function BookingDrawer({
               <div className="my-auto flex flex-col items-center py-8 text-center">
                 <CheckCircle2 className="h-14 w-14 text-[#DFB775]" />
                 <h4 className="font-display mt-4 text-2xl font-bold text-white">
-                  {t.successTitle}
+                  {confirmed.refCode ? t.successTitle : t.whatsappReadyTitle}
                 </h4>
-                <p className="mt-2 text-xs uppercase tracking-[0.22em] text-white/50">
-                  {t.refLabel}
-                </p>
-                <p className="mt-1 rounded-xl border border-[#DFB775]/40 bg-[#151517] px-5 py-2 font-mono text-xl font-bold text-[#DFB775]">
-                  {confirmed.refCode}
-                </p>
+                {confirmed.refCode ? (
+                  <>
+                    <p className="mt-2 text-xs uppercase tracking-[0.22em] text-white/50">
+                      {t.refLabel}
+                    </p>
+                    <p className="mt-1 rounded-xl border border-[#DFB775]/40 bg-[#151517] px-5 py-2 font-mono text-xl font-bold text-[#DFB775]">
+                      {confirmed.refCode}
+                    </p>
+                  </>
+                ) : (
+                  <p className="mt-2 max-w-xs text-xs leading-relaxed text-white/65">
+                    {t.whatsappReadyHint}
+                  </p>
+                )}
                 <p className="mt-4 text-sm text-white/75">
                   {confirmed.serviceName} · ₹{confirmed.priceInr.toLocaleString("en-IN")}
                 </p>
@@ -504,7 +545,7 @@ export function BookingDrawer({
                   className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#DFB775] py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#0B0B0C] transition hover:bg-[#F3D59B] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {submitting ? t.submitting : t.submit}
+                  {submitting ? t.submitting : dbReady ? t.submit : t.submitWhatsapp}
                 </button>
               </form>
             )}

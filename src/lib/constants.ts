@@ -5,6 +5,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
   "GROOMING",
   "SKIN",
   "BRIDAL",
+  "NAILS",
 ] as const;
 
 export const BOOKING_STATUSES: readonly BookingStatus[] = [

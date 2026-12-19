@@ -1,15 +1,45 @@
 export const DEFAULT_SERVICES = [
   {
     category: "HAIR",
-    nameEn: "Signature Precision Cut & Style",
-    namePa: "ਸਿਗਨੇਚਰ ਪ੍ਰਿਸੀਜ਼ਨ ਕੱਟ ਤੇ ਸਟਾਈਲ",
-    descEn: "Tailored consultation, wash, scalp massage, cut, and blow-dry finish.",
-    descPa: "ਸਲਾਹ-ਮਸ਼ਵਰਾ, ਵਾਸ਼, ਸਕੈਲਪ ਮਸਾਜ, ਪਰਫੈਕਟ ਕੱਟ ਅਤੇ ਬਲੋ-ਡ੍ਰਾਈ ਫਿਨਿਸ਼।",
+    nameEn: "Signature Blowout & Layered Cut",
+    namePa: "ਸਿਗਨੇਚਰ ਬਲੋ-ਆਊਟ ਤੇ ਲੇਅਰਡ ਕੱਟ",
+    descEn:
+      "Tailored consultation, wash, scalp massage, precision layered cut, and voluminous blowout styling.",
+    descPa:
+      "ਸਲਾਹ-ਮਸ਼ਵਰਾ, ਵਾਸ਼, ਸਕੈਲਪ ਮਸਾਜ, ਪਰਫੈਕਟ ਲੇਅਰਡ ਕੱਟ ਅਤੇ ਸ਼ਾਨਦਾਰ ਬਲੋ-ਆਊਟ ਸਟਾਈਲਿੰਗ।",
     priceInr: 799,
     durationMin: 45,
     featured: true,
     active: true,
     sortOrder: 1,
+  },
+  {
+    category: "GROOMING",
+    nameEn: "Royal Beard & Mustache Architecture",
+    namePa: "ਰਾਇਲ ਬੀਅਰਡ ਅਤੇ ਮੁੱਛਾਂ ਦੀ ਸ਼ੇਪਿੰਗ",
+    descEn:
+      "Skin fade, precision mustache styling, hot-towel razor lining, beard oil, and matte clay finish.",
+    descPa:
+      "ਸਕਿਨ ਫੇਡ, ਰਾਇਲ ਮੁੱਛ ਸਟਾਈਲਿੰਗ, ਹਾਟ-ਟਾਵਲ ਰੇਜ਼ਰ ਲਾਈਨਿੰਗ ਅਤੇ ਬੀਅਰਡ ਆਇਲ ਫਿਨਿਸ਼।",
+    priceInr: 599,
+    durationMin: 40,
+    featured: true,
+    active: true,
+    sortOrder: 2,
+  },
+  {
+    category: "NAILS",
+    nameEn: "Luxury Nail Art & Manicure",
+    namePa: "ਲਗਜ਼ਰੀ ਨੇਲ ਆਰਟ ਅਤੇ ਮੈਨੀਕਿਊਰ",
+    descEn:
+      "Custom nail art, glossy French tips, cuticle care, gel finish, and relaxing hand massage.",
+    descPa:
+      "ਕਸਟਮ ਨੇਲ ਆਰਟ, ਫ੍ਰੈਂਚ ਟਿੱਪਸ, ਕਿਊਟੀਕਲ ਕੇਅਰ, ਜੈੱਲ ਫਿਨਿਸ਼ ਅਤੇ ਹੈਂਡ ਮਸਾਜ।",
+    priceInr: 899,
+    durationMin: 45,
+    featured: true,
+    active: true,
+    sortOrder: 3,
   },
   {
     category: "HAIR",
@@ -21,7 +51,7 @@ export const DEFAULT_SERVICES = [
     durationMin: 150,
     featured: true,
     active: true,
-    sortOrder: 2,
+    sortOrder: 4,
   },
   {
     category: "HAIR",
@@ -33,19 +63,7 @@ export const DEFAULT_SERVICES = [
     durationMin: 180,
     featured: false,
     active: true,
-    sortOrder: 3,
-  },
-  {
-    category: "GROOMING",
-    nameEn: "Royal Fade & Beard Architecture",
-    namePa: "ਰਾਇਲ ਫੇਡ ਅਤੇ ਬੀਅਰਡ ਸ਼ੇਪਿੰਗ",
-    descEn: "Skin fade, hot-towel razor lining, beard oil, and matte clay finish.",
-    descPa: "ਸਕਿਨ ਫੇਡ, ਹਾਟ-ਟਾਵਲ ਰੇਜ਼ਰ ਫਿਨਿਸ਼, ਬੀਅਰਡ ਆਇਲ ਅਤੇ ਸਟਾਈਲਿੰਗ।",
-    priceInr: 599,
-    durationMin: 40,
-    featured: true,
-    active: true,
-    sortOrder: 4,
+    sortOrder: 5,
   },
   {
     category: "SKIN",
@@ -57,7 +75,7 @@ export const DEFAULT_SERVICES = [
     durationMin: 75,
     featured: true,
     active: true,
-    sortOrder: 5,
+    sortOrder: 6,
   },
   {
     category: "BRIDAL",
@@ -69,6 +87,6 @@ export const DEFAULT_SERVICES = [
     durationMin: 210,
     featured: true,
     active: true,
-    sortOrder: 6,
+    sortOrder: 7,
   },
 ];

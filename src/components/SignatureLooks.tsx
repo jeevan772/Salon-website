@@ -9,30 +9,34 @@ import type { Lang } from "@/lib/types";
 const LOOK_CARDS = [
   {
     num: "01",
-    titleEn: "Champagne Balayage",
-    titlePa: "ਸ਼ੈਂਪੇਨ ਬੈਲੇਯਾਜ",
+    titleEn: "Signature Blowout",
+    titlePa: "ਸਿਗਨੇਚਰ ਬਲੋ-ਆਊਟ",
     tag: "HAIR COUTURE",
+    image: "/images/hair-blowout.jpg",
     gradient: "from-[#3a2c17] via-[#1c1610] to-[#0b0b0c]",
   },
   {
     num: "02",
-    titleEn: "Obsidian Skin Fade",
-    titlePa: "ਔਬਸੀਡੀਅਨ ਸਕਿਨ ਫੇਡ",
+    titleEn: "Royal Beard & Fade",
+    titlePa: "ਰਾਇਲ ਬੀਅਰਡ ਤੇ ਫੇਡ",
     tag: "GROOMING",
+    image: "/images/royal-grooming.jpg",
     gradient: "from-[#27272c] via-[#141416] to-[#080809]",
   },
   {
     num: "03",
-    titleEn: "Royal Bridal Glow",
-    titlePa: "ਰਾਇਲ ਬ੍ਰਾਈਡਲ ਗਲੋ",
-    tag: "BRIDAL SUITE",
+    titleEn: "Luxury Nail Art",
+    titlePa: "ਲਗਜ਼ਰੀ ਨੇਲ ਆਰਟ",
+    tag: "NAIL STUDIO",
+    image: "/images/luxury-nails.jpg",
     gradient: "from-[#433018] via-[#211910] to-[#0b0b0c]",
   },
   {
     num: "04",
-    titleEn: "Mirror Keratin",
-    titlePa: "ਮਿਰਰ ਕੇਰਾਟਿਨ",
-    tag: "SMOOTHING",
+    titleEn: "The Looks Studio",
+    titlePa: "ਦ ਲੁੱਕਸ ਸਟੂਡੀਓ",
+    tag: "JALALABAD (W)",
+    image: "/images/salon-interior.jpg",
     gradient: "from-[#2e261b] via-[#161411] to-[#0b0b0c]",
   },
   {
@@ -40,6 +44,7 @@ const LOOK_CARDS = [
     titleEn: "24K Gold Facial",
     titlePa: "24K ਗੋਲਡ ਫੇਸ਼ੀਅਲ",
     tag: "SKIN RITUAL",
+    image: undefined,
     gradient: "from-[#4c391a] via-[#1e170e] to-[#0b0b0c]",
   },
 ];
@@ -76,6 +81,7 @@ export function SignatureLooks({ lang }: { lang: Lang }) {
     offset: ["start start", "end end"],
   });
 
+  // Scroll moves cards RIGHT while revealing 01 -> 05 in order
   const x = useTransform(scrollYProgress, [0, 1], [0, maxShift]);
   const barScaleX = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
   const t = copy[lang].gallery;
@@ -118,25 +124,42 @@ export function SignatureLooks({ lang }: { lang: Lang }) {
           {LOOK_CARDS.map((card) => (
             <article
               key={card.num}
-              className={`group relative flex h-[clamp(270px,52dvh,430px)] w-[min(78vw,340px)] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#DFB775]/25 bg-gradient-to-br ${card.gradient} p-6 shadow-xl sm:p-7`}
+              className={`group relative flex h-[clamp(270px,52dvh,430px)] w-[min(78vw,340px)] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#DFB775]/30 bg-gradient-to-br ${card.gradient} p-6 shadow-xl sm:p-7`}
             >
-              {/* Tip: Drop real salon photos in public/images/ and render <img className="absolute inset-0 h-full w-full object-cover opacity-55" /> */}
-              <div className="flex items-center justify-between">
-                <span className="font-display text-2xl font-bold text-[#DFB775]/60 sm:text-3xl">
+              {card.image && (
+                <>
+                  <img
+                    src={card.image}
+                    alt={lang === "pa" ? card.titlePa : card.titleEn}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#0B0B0C]/92 via-[#0B0B0C]/35 to-[#0B0B0C]/55"
+                    aria-hidden="true"
+                  />
+                </>
+              )}
+
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="font-display text-2xl font-bold text-[#F3D59B]/90 drop-shadow sm:text-3xl">
                   {card.num}
                 </span>
                 <Sparkles className="h-5 w-5 text-[#DFB775]" aria-hidden="true" />
               </div>
 
-              <div className="my-auto flex items-center justify-center">
-                <div className="h-28 w-28 rounded-full border border-[#DFB775]/35 bg-[radial-gradient(circle,#DFB77538_0%,transparent_72%)] transition duration-500 group-hover:scale-110 sm:h-36 sm:w-36" />
-              </div>
+              {!card.image && (
+                <div className="relative z-10 my-auto flex items-center justify-center">
+                  <div className="h-28 w-28 rounded-full border border-[#DFB775]/35 bg-[radial-gradient(circle,#DFB77538_0%,transparent_72%)] transition duration-500 group-hover:scale-110 sm:h-36 sm:w-36" />
+                </div>
+              )}
 
-              <div>
+              <div className="relative z-10">
                 <p className="text-[10px] font-semibold tracking-[0.26em] text-[#DFB775]">
                   {card.tag}
                 </p>
-                <h3 className="font-display mt-1.5 text-xl font-bold text-white sm:text-2xl">
+                <h3 className="font-display mt-1.5 text-xl font-bold text-white drop-shadow sm:text-2xl">
                   {lang === "pa" ? card.titlePa : card.titleEn}
                 </h3>
               </div>

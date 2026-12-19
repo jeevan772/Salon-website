@@ -80,14 +80,14 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
               : "border-white/10 bg-[#0B0B0C]/75 backdrop-blur-md"
           }`}
         >
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
-            <a href="#" className="flex min-w-0 items-center gap-2 sm:gap-3">
-              <LooksLogo className="h-9 w-9 sm:h-11 sm:w-11" />
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-1.5 px-2.5 py-2.5 sm:gap-2 sm:px-6 sm:py-3">
+            <a href="#" className="flex min-w-0 shrink items-center gap-1.5 sm:gap-3">
+              <LooksLogo className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
               <div className="min-w-0 leading-none">
-                <span className="font-display block truncate text-sm font-bold tracking-[0.16em] text-[#DFB775] sm:text-base sm:tracking-[0.2em]">
-                  LOOKS
+                <span className="font-display block whitespace-nowrap text-xs font-bold tracking-[0.06em] text-[#DFB775] min-[390px]:text-sm min-[390px]:tracking-[0.12em] sm:text-base sm:tracking-[0.2em]">
+                  <span className="hidden min-[440px]:inline">THE </span>LOOKS
                 </span>
-                <span className="hidden text-[9px] tracking-[0.26em] text-white/70 sm:block">
+                <span className="hidden text-[9px] tracking-[0.24em] text-white/70 min-[440px]:block">
                   UNISEX SALON
                 </span>
               </div>
@@ -129,9 +129,12 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
               <button
                 type="button"
                 onClick={() => openBooking()}
-                className="cursor-pointer rounded-full bg-[#DFB775] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B0B0C] transition hover:bg-[#F3D59B] active:scale-[0.98] sm:px-4 sm:text-[11px] sm:tracking-[0.16em]"
+                className="cursor-pointer whitespace-nowrap rounded-full bg-[#DFB775] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#0B0B0C] transition hover:bg-[#F3D59B] active:scale-[0.98] min-[390px]:px-3 min-[390px]:tracking-[0.14em] sm:px-4 sm:text-[11px] sm:tracking-[0.16em]"
               >
-                {t.nav.book}
+                <span className="min-[390px]:hidden">
+                  {lang === "en" ? "Book" : "ਬੁੱਕ"}
+                </span>
+                <span className="hidden min-[390px]:inline">{t.nav.book}</span>
               </button>
 
               <button
@@ -314,6 +317,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
           onClose={() => setDrawerOpen(false)}
           lang={lang}
           services={services}
+          dbReady={dbReady}
           preselectedServiceId={selectedServiceId}
         />
       </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "the-looks-shell-v4";
+const CACHE_NAME = "the-looks-shell-v5";
 const SHELL_ASSETS = [
   "/manifest.json",
   "/icons/icon-192.png",

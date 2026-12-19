@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Clock,
-  Info,
   MapPin,
   Scissors,
   Sparkles,
@@ -38,9 +37,10 @@ const CATEGORIES = [
 export function ServicesMenu({
   lang,
   services,
-  dbReady,
+  dbReady: _dbReady,
   onSelectService,
 }: ServicesMenuProps) {
+  void _dbReady;
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("ALL");
   const t = copy[lang].services;
   const salon = getSalonConfig();
@@ -95,12 +95,13 @@ export function ServicesMenu({
         </div>
       </div>
 
-      {!dbReady && (
+      {/* Database notice hidden intentionally while running in direct WhatsApp booking mode */}
+      {/* {!dbReady && (
         <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-[#DFB775]/30 bg-[#DFB775]/10 px-4 py-3 text-xs text-[#F3D59B] backdrop-blur-sm sm:text-sm">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#DFB775]" aria-hidden="true" />
           <p>{t.setupBanner}</p>
         </div>
-      )}
+      )} */}
 
       {filtered.length === 0 ? (
         <div className="luxury-card rounded-2xl border border-white/10 p-10 text-center text-sm text-white/55">
@@ -134,7 +135,7 @@ export function ServicesMenu({
                     <img
                       src={imageUrl}
                       alt={title}
-                      loading={idx < 3 ? "eager" : "lazy"}
+                      loading={idx < 6 ? "eager" : "lazy"}
                       decoding="async"
                       className={`h-full w-full object-cover ${imagePos} transition duration-700 group-hover:scale-[1.06]`}
                     />

@@ -48,8 +48,8 @@ const LOOK_CARDS = [
     titleEn: "24K Gold Facial",
     titlePa: "24K ਗੋਲਡ ਫੇਸ਼ੀਅਲ",
     tag: "SKIN RITUAL",
-    image: undefined,
-    pos: "object-center",
+    image: "/images/gold-facial.jpg",
+    pos: "object-[50%_22%]",
     gradient: "from-[#4c391a] via-[#1e170e] to-[#0b0b0c]",
   },
 ];
@@ -137,7 +137,7 @@ export function SignatureLooks({ lang }: { lang: Lang }) {
                   <img
                     src={card.image}
                     alt={lang === "pa" ? card.titlePa : card.titleEn}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     className={`absolute inset-0 h-full w-full object-cover ${card.pos} transition duration-700 group-hover:scale-105`}
                   />

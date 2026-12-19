@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+// import Link from "next/link"; // Admin panel paused — uncomment when needed
 import {
   AnimatePresence,
   MotionConfig,
@@ -15,7 +15,7 @@ import {
   Menu,
   MessageCircle,
   Phone,
-  ShieldCheck,
+  // ShieldCheck, // Admin panel paused — uncomment when needed
   X,
 } from "lucide-react";
 import { LooksLogo } from "./LooksLogo";
@@ -103,6 +103,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
               <a href="#services" className="transition hover:text-[#DFB775]">
                 {t.nav.services}
               </a>
+              {/* Admin Panel commented out — uncomment when database/admin is needed
               <Link
                 href="/admin"
                 className="flex items-center gap-1 transition hover:text-[#DFB775]"
@@ -110,6 +111,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 {t.nav.admin}
               </Link>
+              */}
             </nav>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
@@ -204,6 +206,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                   >
                     {t.nav.services}
                   </a>
+                  {/* Admin Panel commented out — uncomment when database/admin is needed
                   <Link
                     href="/admin"
                     onClick={() => setMobileMenuOpen(false)}
@@ -212,6 +215,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                     <ShieldCheck className="h-4 w-4 text-[#DFB775]" />
                     {t.nav.admin}
                   </Link>
+                  */}
                 </nav>
 
                 <button
@@ -300,6 +304,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                   <MessageCircle className="h-3.5 w-3.5" />
                   {t.footer.whatsapp}
                 </a>
+                {/* Admin Panel commented out — uncomment when database/admin is needed
                 <Link
                   href="/admin"
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/65 hover:border-[#DFB775] hover:text-white"
@@ -307,6 +312,7 @@ export function SalonExperience({ services, dbReady }: SalonExperienceProps) {
                   <ShieldCheck className="h-3.5 w-3.5" />
                   {t.footer.admin}
                 </Link>
+                */}
               </div>
             </div>
           </div>

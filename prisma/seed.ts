@@ -14,7 +14,7 @@ async function main() {
     data: DEFAULT_SERVICES,
   });
 
-  console.log(`Seeded ${DEFAULT_SERVICES.length} services for THE LOOKS.`);
+  console.log(`Seeded ${DEFAULT_SERVICES.length} services for SANDEEP KAMBOJ.`);
 }
 
 main()

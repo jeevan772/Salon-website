@@ -39,7 +39,7 @@ import type {
   StorageMeta,
 } from "@/lib/types";
 
-type AdminTab = "SERVICES" | "LOOKS" | "INFO";
+type AdminTab = "SERVICES" | "SANDEEP KAMBOJ" | "INFO";
 
 function makeId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -494,7 +494,7 @@ export default function AdminDashboardPage() {
           <div className="flex items-center justify-center gap-2">
             <Lock className="h-4 w-4 shrink-0 text-[#DFB775] sm:h-5 sm:w-5" />
             <h1 className="font-display whitespace-nowrap text-base font-bold tracking-[0.12em] text-white min-[380px]:text-lg sm:text-xl sm:tracking-[0.16em]">
-              THE LOOKS ADMIN
+              SANDEEP KAMBOJ ADMIN
             </h1>
           </div>
           <p className="mt-2 text-center text-xs text-white/60">
@@ -578,7 +578,7 @@ export default function AdminDashboardPage() {
             </Link>
             <div className="min-w-0">
               <h1 className="font-display truncate text-sm font-bold tracking-[0.16em] text-[#DFB775] sm:text-base">
-                {content?.salon.name || "THE LOOKS"} · ADMIN
+                {content?.salon.name || "SANDEEP KAMBOJ"} · ADMIN
               </h1>
               <p className="text-[10px] text-white/50">
                 {pa
@@ -719,7 +719,7 @@ export default function AdminDashboardPage() {
               {looksCount}
             </p>
             <p className="mt-1 text-[10px] text-white/60 sm:text-xs">
-              {pa ? "ਗੈਲਰੀ ਫੋਟੋਆਂ" : "Gallery Looks"}
+              {pa ? "ਗੈਲਰੀ ਫੋਟੋਆਂ" : "Gallery Sandeep Kamboj"}
             </p>
           </div>
           <div className="luxury-card rounded-2xl border border-[#DFB775]/25 p-3.5 text-center sm:p-5">
@@ -752,15 +752,15 @@ export default function AdminDashboardPage() {
           </button>
           <button
             type="button"
-            onClick={() => setTab("LOOKS")}
+            onClick={() => setTab("SANDEEP KAMBOJ")}
             className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] transition ${
-              tab === "LOOKS"
+              tab === "SANDEEP KAMBOJ"
                 ? "gold-btn border-[#F6DCA7]/80"
                 : "border-white/15 bg-[#141315] text-white/75 hover:border-[#DFB775]/60"
             }`}
           >
             <Images className="h-3.5 w-3.5" />
-            {pa ? "ਗੈਲਰੀ ਫੋਟੋਆਂ" : "Gallery Looks"}
+            {pa ? "ਗੈਲਰੀ ਫੋਟੋਆਂ" : "Gallery Sandeep Kamboj"}
           </button>
           <button
             type="button"
@@ -910,13 +910,13 @@ export default function AdminDashboardPage() {
           </section>
         )}
 
-        {tab === "LOOKS" && (
+        {tab === "SANDEEP KAMBOJ" && (
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-white/65">
                 {pa
-                  ? "ਸਾਈਟ 'ਤੇ Signature Looks ਵਿੱਚ ਸੱਜੇ ਪਾਸੇ ਸਰਕਣ ਵਾਲੀਆਂ ਫੋਟੋਆਂ ਇੱਥੋਂ ਬਦਲੋ ਜਾਂ ਨਵੀਆਂ ਜੋੜੋ।"
-                  : "Edit or add photo cards displayed in the scrolling Signature Looks gallery."}
+                  ? "ਸਾਈਟ 'ਤੇ Signature Sandeep Kamboj ਵਿੱਚ ਸੱਜੇ ਪਾਸੇ ਸਰਕਣ ਵਾਲੀਆਂ ਫੋਟੋਆਂ ਇੱਥੋਂ ਬਦਲੋ ਜਾਂ ਨਵੀਆਂ ਜੋੜੋ।"
+                  : "Edit or add photo cards displayed in the scrolling Signature Sandeep Kamboj gallery."}
               </p>
               <button
                 type="button"

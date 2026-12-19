@@ -14,14 +14,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "THE LOOKS — Unisex Salon",
+  title: "SANDEEP KAMBOJ — Unisex Salon",
   description:
     "Luxury hair, grooming, skin, and bridal studio styled in obsidian & champagne gold with smooth scroll effects and online appointment booking.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "THE LOOKS",
+    title: "SANDEEP KAMBOJ",
   },
   formatDetection: {
     telephone: true,

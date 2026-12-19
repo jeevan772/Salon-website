@@ -100,9 +100,9 @@ export function SalonExperience({ content }: SalonExperienceProps) {
               <LooksLogo className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
               <div className="min-w-0 leading-none">
                 <span className="font-display block whitespace-nowrap text-xs font-bold tracking-[0.06em] text-[#DFB775] min-[390px]:text-sm min-[390px]:tracking-[0.12em] sm:text-base sm:tracking-[0.2em]">
-                  {salon.name.toUpperCase() === "THE LOOKS" ? (
+                  {salon.name.toUpperCase() === "SANDEEP KAMBOJ" ? (
                     <>
-                      <span className="hidden min-[440px]:inline">THE </span>LOOKS
+                      <span className="hidden min-[440px]:inline">THE </span>SANDEEP KAMBOJ
                     </>
                   ) : (
                     salon.name
@@ -115,8 +115,8 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             </a>
 
             <nav className="hidden items-center gap-6 text-xs font-medium uppercase tracking-[0.16em] text-white/75 md:flex lg:gap-7">
-              <a href="#looks" className="transition hover:text-[#DFB775]">
-                {t.nav.looks}
+              <a href="#Sandeep Kamboj" className="transition hover:text-[#DFB775]">
+                {t.nav.Sandeep Kamboj}
               </a>
               <a href="#craft" className="transition hover:text-[#DFB775]">
                 {t.nav.craft}
@@ -204,11 +204,11 @@ export function SalonExperience({ content }: SalonExperienceProps) {
 
                 <nav className="mt-4 flex flex-col gap-1 text-sm font-medium tracking-[0.1em] text-white/85">
                   <a
-                    href="#looks"
+                    href="#Sandeep Kamboj"
                     onClick={() => setMobileMenuOpen(false)}
                     className="rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-[#DFB775]"
                   >
-                    {t.nav.looks}
+                    {t.nav.Sandeep Kamboj}
                   </a>
                   <a
                     href="#craft"
@@ -253,7 +253,7 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             onBookClick={() => openBooking()}
           />
           <DiagonalMarquee />
-          <SignatureLooks lang={lang} looks={sortedLooks} />
+          <SignatureLooks lang={lang} Sandeep Kamboj={sortedLooks} />
           <StatsStrip
             lang={lang}
             stats={lang === "pa" ? salon.statsPa : salon.statsEn}

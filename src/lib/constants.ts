@@ -188,7 +188,7 @@ export function getSalonConfig() {
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressEn)}`;
 
   return {
-    name: process.env.NEXT_PUBLIC_SALON_NAME || "THE LOOKS",
+    name: process.env.NEXT_PUBLIC_SALON_NAME || "SANDEEP KAMBOJ",
     whatsappDigits: normalizeWhatsAppDigits(waRaw) || "919613122420",
     phoneDisplay: process.env.NEXT_PUBLIC_SALON_PHONE || "+91 96131-22420",
     addressEn,

@@ -1,7 +1,7 @@
 export const copy = {
   en: {
     nav: {
-      looks: "Signature Looks",
+      Sandeep Kamboj: "Signature Sandeep Kamboj",
       craft: "The Craft",
       services: "Services",
       admin: "Admin",
@@ -24,7 +24,7 @@ export const copy = {
     ],
     gallery: {
       eyebrow: "EDITORIAL COLLECTION",
-      title: "Signature Looks",
+      title: "Signature Sandeep Kamboj",
       subtitle:
         "Scroll vertically to glide through our house cuts, color formulas, and bridal finishes.",
     },
@@ -51,7 +51,7 @@ export const copy = {
       setupBanner:
         "Online slot sync is temporarily offline — you can still browse our services and reserve directly on WhatsApp.",
       studioEyebrow: "PREMIUM UNISEX STUDIO",
-      studioTitle: "The Looks Luxury Salon Experience",
+      studioTitle: "Sandeep Kamboj Luxury Salon Experience",
       studioDesc:
         "Modern LED styling stations, hair wash lounge, and bridal grooming amenities right near Devi Dwara Temple & D.A.V School, Jalalabad (W).",
       studioCta: "Book Visit",
@@ -80,7 +80,7 @@ export const copy = {
       successTitle: "Appointment Reserved!",
       whatsappReadyTitle: "Ready to Send!",
       whatsappReadyHint:
-        "Tap below to confirm your appointment directly with THE LOOKS on WhatsApp.",
+        "Tap below to confirm your appointment directly with SANDEEP KAMBOJ on WhatsApp.",
       refLabel: "Booking Reference",
       whatsapp: "Send on WhatsApp",
       bookAnother: "Book Another Slot",
@@ -99,7 +99,7 @@ export const copy = {
   },
   pa: {
     nav: {
-      looks: "ਸਿਗਨੇਚਰ ਲੁੱਕਸ",
+      Sandeep Kamboj: "ਸਿਗਨੇਚਰ ਲੁੱਕਸ",
       craft: "ਕਲਾਕਾਰੀ",
       services: "ਸਰਵਿਸਾਂ",
       admin: "ਐਡਮਿਨ",
@@ -178,7 +178,7 @@ export const copy = {
       successTitle: "ਬੁਕਿੰਗ ਹੋ ਗਈ ਹੈ!",
       whatsappReadyTitle: "WhatsApp ਲਈ ਤਿਆਰ!",
       whatsappReadyHint:
-        "ਆਪਣੀ ਬੁਕਿੰਗ ਪੱਕੀ ਕਰਨ ਲਈ ਹੇਠਾਂ ਬਟਨ ਦਬਾ ਕੇ ਸਿੱਧਾ THE LOOKS ਨੂੰ WhatsApp ਭੇਜੋ।",
+        "ਆਪਣੀ ਬੁਕਿੰਗ ਪੱਕੀ ਕਰਨ ਲਈ ਹੇਠਾਂ ਬਟਨ ਦਬਾ ਕੇ ਸਿੱਧਾ SANDEEP KAMBOJ ਨੂੰ WhatsApp ਭੇਜੋ।",
       refLabel: "ਬੁਕਿੰਗ ਨੰਬਰ",
       whatsapp: "WhatsApp 'ਤੇ ਭੇਜੋ",
       bookAnother: "ਹੋਰ ਬੁਕਿੰਗ ਕਰੋ",

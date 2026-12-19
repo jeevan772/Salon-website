@@ -14,7 +14,7 @@ export default function NotFound() {
         href="/"
         className="mt-6 rounded-full bg-[#DFB775] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#0B0B0C] hover:bg-[#F3D59B]"
       >
-        Back to THE LOOKS
+        Back to SANDEEP KAMBOJ
       </Link>
     </div>
   );

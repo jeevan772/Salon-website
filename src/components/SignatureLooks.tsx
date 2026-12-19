@@ -8,7 +8,7 @@ import type { Lang, LookCardItem } from "@/lib/types";
 
 interface SignatureLooksProps {
   lang: Lang;
-  looks: LookCardItem[];
+  Sandeep Kamboj: LookCardItem[];
 }
 
 const CARD_GRADIENTS = [
@@ -19,7 +19,7 @@ const CARD_GRADIENTS = [
   "from-[#4c391a] via-[#1e170e] to-[#0b0b0c]",
 ];
 
-export function SignatureLooks({ lang, looks }: SignatureLooksProps) {
+export function SignatureLooks({ lang, Sandeep Kamboj }: SignatureLooksProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -44,7 +44,7 @@ export function SignatureLooks({ lang, looks }: SignatureLooksProps) {
       ro.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, [looks.length]);
+  }, [Sandeep Kamboj.length]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -56,11 +56,11 @@ export function SignatureLooks({ lang, looks }: SignatureLooksProps) {
   const barScaleX = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
   const t = copy[lang].gallery;
 
-  if (looks.length === 0) return null;
+  if (Sandeep Kamboj.length === 0) return null;
 
   return (
     <section
-      id="looks"
+      id="Sandeep Kamboj"
       ref={sectionRef}
       className="relative h-[225vh] w-full sm:h-[260vh]"
     >
@@ -93,7 +93,7 @@ export function SignatureLooks({ lang, looks }: SignatureLooksProps) {
           style={{ x }}
           className="flex w-max flex-row-reverse gap-5 self-end px-5 will-change-transform sm:gap-8 sm:px-10 lg:px-16"
         >
-          {looks.map((card, idx) => {
+          {Sandeep Kamboj.map((card, idx) => {
             const hasImage = Boolean(card.imageUrl && !brokenImages[card.id]);
             const gradient = CARD_GRADIENTS[idx % CARD_GRADIENTS.length];
             return (

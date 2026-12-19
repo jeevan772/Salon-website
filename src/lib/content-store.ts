@@ -51,7 +51,7 @@ function buildGitHubHeaders(token: string, accept: string): HeadersInit {
   const headers: Record<string, string> = {
     Accept: accept,
     "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "the-looks-salon-cms",
+    "User-Agent": "the-Sandeep Kamboj-salon-cms",
   };
   if (token) {
     headers.Authorization = `Bearer ${token}`;

@@ -1,4 +1,4 @@
-# THE LOOKS — Unisex Salon (Full-Stack Next.js)
+# SANDEEP KAMBOJ — Unisex Salon (Full-Stack Next.js)
 
 Obsidian (`#0B0B0C`) & Champagne Gold (`#DFB775`) luxury full-stack hair salon web app with **pure scroll-driven animations (no `<video>` tags)**, bilingual **EN / ਪੰਜਾਬੀ** interface, live **SQLite + Prisma** booking & availability engine, protected **Admin Dashboard** (Bookings + Services CRUD), **PWA installability**, and **Capacitor-ready** mobile app configuration.
 
@@ -7,7 +7,7 @@ Obsidian (`#0B0B0C`) & Champagne Gold (`#DFB775`) luxury full-stack hair salon w
 ## 1. Local Setup (ਸਥਾਨਕ ਕੰਪਿਊਟਰ 'ਤੇ ਚਲਾਓ)
 
 ```bash
-cd the-looks-salon
+cd the-Sandeep Kamboj-salon
 
 # 1. Environment file ਬਣਾਓ (.env ਨੂੰ GitHub 'ਤੇ ਕਦੇ upload ਨਾ ਕਰੋ)
 cp .env.example .env
@@ -105,9 +105,9 @@ SQLite (`file:./dev.db`) works great locally, **but serverless hosts like Vercel
 git init
 git add .
 git status   # Confirm .env and *.db are NOT listed!
-git commit -m "Initial commit: THE LOOKS full-stack salon app"
+git commit -m "Initial commit: SANDEEP KAMBOJ full-stack salon app"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/the-looks-salon.git
+git remote add origin https://github.com/YOUR-USERNAME/the-Sandeep Kamboj-salon.git
 git push -u origin main
 ```
 

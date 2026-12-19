@@ -13,7 +13,7 @@ export default function GlobalError({
     <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#0B0B0C] px-6 text-center">
       <div className="max-w-md rounded-3xl border border-[#DFB775]/30 bg-[#151517] p-8">
         <p className="text-[11px] font-semibold tracking-[0.3em] text-[#DFB775]">
-          THE LOOKS
+          SANDEEP KAMBOJ
         </p>
         <h1 className="font-display mt-3 text-2xl font-bold text-white">
           Something went wrong

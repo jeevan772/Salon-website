@@ -301,21 +301,6 @@
       "audience": "UNISEX"
     },
     {
-      "id": "service-13",
-      "category": "GROOMING",
-      "nameEn": "Boys Hair Cut",
-      "namePa": "ਬੁਆਏਜ਼ ਹੇਅਰ ਕੱਟ",
-      "descEn": "Clean boys & men's haircut with sharp neckline and neat styling finish.",
-      "descPa": "ਸਾਫ਼-ਸੁਥਰਾ ਬੁਆਏਜ਼ ਅਤੇ ਮੈਂਜ਼ ਹੇਅਰ ਕੱਟ ਤੇ ਸਟਾਈਲਿੰਗ।",
-      "priceInr": 100,
-      "durationMin": 25,
-      "featured": true,
-      "active": true,
-      "sortOrder": 17,
-      "imageUrl": "/images/royal-grooming.jpg",
-      "audience": "MEN"
-    },
-    {
       "id": "service-25",
       "category": "GROOMING",
       "nameEn": "Beard, Hair Cut & Moustache",

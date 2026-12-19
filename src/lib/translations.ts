@@ -1,7 +1,7 @@
 export const copy = {
   en: {
     nav: {
-      Sandeep Kamboj: "Signature Sandeep Kamboj",
+      looks: "Signature Sandeep Kamboj",
       craft: "The Craft",
       services: "Services",
       admin: "Admin",
@@ -99,7 +99,7 @@ export const copy = {
   },
   pa: {
     nav: {
-      Sandeep Kamboj: "ਸਿਗਨੇਚਰ ਲੁੱਕਸ",
+      looks: "ਸਿਗਨੇਚਰ ਲੁੱਕਸ",
       craft: "ਕਲਾਕਾਰੀ",
       services: "ਸਰਵਿਸਾਂ",
       admin: "ਐਡਮਿਨ",

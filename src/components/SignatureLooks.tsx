@@ -8,7 +8,7 @@ import type { Lang, LookCardItem } from "@/lib/types";
 
 interface SignatureLooksProps {
   lang: Lang;
-  Sandeep Kamboj: LookCardItem[];
+  looks: LookCardItem[];
 }
 
 const CARD_GRADIENTS = [

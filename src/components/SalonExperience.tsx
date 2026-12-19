@@ -115,8 +115,8 @@ export function SalonExperience({ content }: SalonExperienceProps) {
             </a>
 
             <nav className="hidden items-center gap-6 text-xs font-medium uppercase tracking-[0.16em] text-white/75 md:flex lg:gap-7">
-              <a href="#Sandeep Kamboj" className="transition hover:text-[#DFB775]">
-                {t.nav.Sandeep Kamboj}
+              <a href="#looks" className="transition hover:text-[#DFB775]">
+                {t.nav.looks}
               </a>
               <a href="#craft" className="transition hover:text-[#DFB775]">
                 {t.nav.craft}
@@ -204,11 +204,11 @@ export function SalonExperience({ content }: SalonExperienceProps) {
 
                 <nav className="mt-4 flex flex-col gap-1 text-sm font-medium tracking-[0.1em] text-white/85">
                   <a
-                    href="#Sandeep Kamboj"
+                    href="#looks"
                     onClick={() => setMobileMenuOpen(false)}
                     className="rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-[#DFB775]"
                   >
-                    {t.nav.Sandeep Kamboj}
+                    {t.nav.looks}
                   </a>
                   <a
                     href="#craft"

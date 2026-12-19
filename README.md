@@ -7,7 +7,7 @@ Obsidian (`#0B0B0C`) & Champagne Gold (`#DFB775`) luxury full-stack hair salon w
 ## 1. Local Setup (ਸਥਾਨਕ ਕੰਪਿਊਟਰ 'ਤੇ ਚਲਾਓ)
 
 ```bash
-cd the-Sandeep Kamboj-salon
+cd Salon-website
 
 # 1. Environment file ਬਣਾਓ (.env ਨੂੰ GitHub 'ਤੇ ਕਦੇ upload ਨਾ ਕਰੋ)
 cp .env.example .env

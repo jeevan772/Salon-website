@@ -23,7 +23,7 @@ export function getServiceImage(
 
   if (
     cat === "GROOMING" &&
-    /boys|men|fade|beard|mustache|shave/.test(name) &&
+    /boys|men|fade|beard|mustache|moustache|shave/.test(name) &&
     !/female|massage|combo|bmh/.test(name)
   ) {
     return "/images/royal-grooming.jpg";

@@ -222,16 +222,16 @@ export const DEFAULT_SERVICES = [
   },
   {
     "category": "GROOMING",
-    "nameEn": "BMH Combo",
-    "namePa": "BMH ਕੰਬੋ",
-    "descEn": "Special ₹300 salon combo service — confirm exact combo inclusions with the salon.",
-    "descPa": "ਖ਼ਾਸ ₹300 ਸੈਲੂਨ ਕੰਬੋ ਸਰਵਿਸ — ਪੂਰੇ ਵੇਰਵੇ ਸੈਲੂਨ ਤੋਂ ਪੱਕੇ ਕਰੋ।",
+    "nameEn": "Beard, Hair Cut & Moustache",
+    "namePa": "ਬੀਅਰਡ, ਹੇਅਰ ਕੱਟ ਤੇ ਮੁੱਛ",
+    "descEn": "Complete men's grooming package including precision haircut, beard trim & shaping, and clean moustache styling.",
+    "descPa": "ਮਰਦਾਂ ਦਾ ਪੂਰਾ ਗਰੂਮਿੰਗ ਪੈਕੇਜ — ਪਰਫੈਕਟ ਹੇਅਰ ਕੱਟ, ਬੀਅਰਡ ਟ੍ਰਿਮ ਤੇ ਸ਼ੇਪਿੰਗ, ਅਤੇ ਮੁੱਛਾਂ ਦੀ ਸਫ਼ਾਈ ਨਾਲ ਸੈਟਿੰਗ।",
     "priceInr": 300,
     "durationMin": 45,
     "featured": false,
     "active": true,
     "sortOrder": 18,
-    "imageUrl": ""
+    "imageUrl": "/images/royal-grooming.jpg"
   },
   {
     "category": "GROOMING",

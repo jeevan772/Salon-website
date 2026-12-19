@@ -186,6 +186,7 @@ export const salonInfoSchema = z.object({
 export const serviceItemSchema = z.object({
   id: z.string().trim().min(1).max(80),
   category: z.enum(SERVICE_CATEGORIES as unknown as [string, ...string[]]),
+  audience: z.enum(["UNISEX", "MEN", "WOMEN"]).optional().default("UNISEX"),
   nameEn: z.string().trim().min(2, "English name is required.").max(100),
   namePa: z.string().trim().min(1, "Punjabi name is required.").max(120),
   descEn: z.string().trim().min(2, "English description is required.").max(320),

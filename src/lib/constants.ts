@@ -6,6 +6,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
   "SKIN",
   "BRIDAL",
   "NAILS",
+  "ACADEMY",
 ] as const;
 
 export const BOOKING_STATUSES: readonly BookingStatus[] = [
@@ -199,3 +200,5 @@ export function getSalonConfig() {
       process.env.NEXT_PUBLIC_SALON_HOURS_PA || "ਰੋਜ਼ਾਨਾ ਖੁੱਲ੍ਹਾ · ਸਵੇਰੇ 10:00 – ਰਾਤ 8:30",
   };
 }
+
+export const AUDIENCE_SEGMENTS = ["UNISEX", "MEN", "WOMEN"] as const;

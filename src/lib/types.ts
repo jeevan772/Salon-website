@@ -1,6 +1,6 @@
 export type Lang = "en" | "pa";
 
-export type ServiceCategory = "HAIR" | "GROOMING" | "SKIN" | "BRIDAL" | "NAILS";
+export type ServiceCategory = "HAIR" | "GROOMING" | "SKIN" | "BRIDAL" | "NAILS" | "ACADEMY";
 
 export type BookingStatus = "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED";
 
@@ -43,9 +43,12 @@ export interface SalonInfo {
   statsPa: StatItem[];
 }
 
+export type AudienceSegment = "UNISEX" | "MEN" | "WOMEN";
+
 export interface ServiceItem {
   id: string;
   category: string;
+  audience?: AudienceSegment;
   nameEn: string;
   namePa: string;
   descEn: string;

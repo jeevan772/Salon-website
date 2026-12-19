@@ -10,7 +10,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 1,
-    "imageUrl": "/images/hair-blowout.jpg"
+    "imageUrl": "/images/hair-blowout.jpg",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -23,7 +24,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 2,
-    "imageUrl": "/images/hair-blowout.jpg"
+    "imageUrl": "/images/hair-blowout.jpg",
+    "audience": "WOMEN"
   },
   {
     "category": "HAIR",
@@ -36,7 +38,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 3,
-    "imageUrl": "/images/hair-blowout.jpg"
+    "imageUrl": "/images/hair-blowout.jpg",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -49,7 +52,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 4,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "WOMEN"
   },
   {
     "category": "HAIR",
@@ -62,7 +66,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 5,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -75,7 +80,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 6,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "MEN"
   },
   {
     "category": "HAIR",
@@ -88,7 +94,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 7,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -101,7 +108,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 8,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -114,7 +122,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 9,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -127,7 +136,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 10,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -140,7 +150,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 11,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "WOMEN"
   },
   {
     "category": "HAIR",
@@ -153,7 +164,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 12,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "WOMEN"
   },
   {
     "category": "HAIR",
@@ -166,7 +178,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 13,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -179,7 +192,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 14,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -192,7 +206,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 15,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "HAIR",
@@ -205,7 +220,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 16,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "GROOMING",
@@ -218,7 +234,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 17,
-    "imageUrl": "/images/royal-grooming.jpg"
+    "imageUrl": "/images/royal-grooming.jpg",
+    "audience": "MEN"
   },
   {
     "category": "GROOMING",
@@ -231,7 +248,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 18,
-    "imageUrl": "/images/royal-grooming.jpg"
+    "imageUrl": "/images/royal-grooming.jpg",
+    "audience": "MEN"
   },
   {
     "category": "GROOMING",
@@ -244,7 +262,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 19,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "WOMEN"
   },
   {
     "category": "GROOMING",
@@ -257,7 +276,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 20,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "MEN"
   },
   {
     "category": "SKIN",
@@ -270,7 +290,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 21,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "SKIN",
@@ -283,7 +304,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 22,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "SKIN",
@@ -296,7 +318,8 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 23,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "SKIN",
@@ -309,7 +332,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 24,
-    "imageUrl": "/images/gold-facial.jpg"
+    "imageUrl": "/images/gold-facial.jpg",
+    "audience": "UNISEX"
   },
   {
     "category": "SKIN",
@@ -322,7 +346,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 25,
-    "imageUrl": ""
+    "imageUrl": "",
+    "audience": "UNISEX"
   },
   {
     "category": "SKIN",
@@ -335,7 +360,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 26,
-    "imageUrl": "/images/gold-facial.jpg"
+    "imageUrl": "/images/gold-facial.jpg",
+    "audience": "UNISEX"
   },
   {
     "category": "NAILS",
@@ -348,7 +374,8 @@ export const DEFAULT_SERVICES = [
     "featured": true,
     "active": true,
     "sortOrder": 27,
-    "imageUrl": "/images/luxury-nails.jpg"
+    "imageUrl": "/images/luxury-nails.jpg",
+    "audience": "UNISEX"
   },
   {
     "category": "NAILS",
@@ -361,6 +388,35 @@ export const DEFAULT_SERVICES = [
     "featured": false,
     "active": true,
     "sortOrder": 28,
-    "imageUrl": "/images/luxury-nails.jpg"
+    "imageUrl": "/images/luxury-nails.jpg",
+    "audience": "UNISEX"
+  },
+  {
+    "category": "ACADEMY",
+    "audience": "MEN",
+    "nameEn": "Student Course — Boys (Hair, Beard & Grooming)",
+    "namePa": "ਸਟੂਡੈਂਟ ਕੋਰਸ — ਲੜਕੇ (ਹੇਅਰ, ਬੀਅਰਡ ਤੇ ਗਰੂਮਿੰਗ)",
+    "descEn": "Hands-on academy training by Sandeep Kamboj (The Look Salon) covering men's haircuts, fades, beard shaping, moustache styling, and salon hygiene.",
+    "descPa": "ਸੰਦੀਪ ਕੰਬੋਜ (ਦ ਲੁੱਕ ਸੈਲੂਨ) ਵੱਲੋਂ ਪ੍ਰੈਕਟੀਕਲ ਟ੍ਰੇਨਿੰਗ — ਲੜਕਿਆਂ ਦੇ ਹੇਅਰ ਕੱਟ, ਫੇਡ, ਬੀਅਰਡ ਸ਼ੇਪਿੰਗ, ਮੁੱਛ ਸੈਟਿੰਗ ਤੇ ਸੈਲੂਨ ਸਫ਼ਾਈ।",
+    "priceInr": 0,
+    "durationMin": 90,
+    "featured": true,
+    "active": true,
+    "sortOrder": 29,
+    "imageUrl": "/images/royal-grooming.jpg"
+  },
+  {
+    "category": "ACADEMY",
+    "audience": "WOMEN",
+    "nameEn": "Student Course — Girls (Hair, Skin & Beauty)",
+    "namePa": "ਸਟੂਡੈਂਟ ਕੋਰਸ — ਲੜਕੀਆਂ (ਹੇਅਰ, ਸਕਿਨ ਤੇ ਬਿਊਟੀ)",
+    "descEn": "Hands-on academy training by Sandeep Kamboj (The Look Salon) covering women's haircuts, styling, facials, cleanup, threading, and nail care.",
+    "descPa": "ਸੰਦੀਪ ਕੰਬੋਜ (ਦ ਲੁੱਕ ਸੈਲੂਨ) ਵੱਲੋਂ ਪ੍ਰੈਕਟੀਕਲ ਟ੍ਰੇਨਿੰਗ — ਲੜਕੀਆਂ ਦੇ ਹੇਅਰ ਕੱਟ, ਸਟਾਈਲਿੰਗ, ਫੇਸ਼ੀਅਲ, ਕਲੀਨਅੱਪ, ਥਰੈਡਿੰਗ ਤੇ ਨੇਲ ਕੇਅਰ।",
+    "priceInr": 0,
+    "durationMin": 90,
+    "featured": true,
+    "active": true,
+    "sortOrder": 30,
+    "imageUrl": "/images/gold-facial.jpg"
   }
 ];

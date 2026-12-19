@@ -37,6 +37,10 @@ export function getServiceImage(
     return "/images/hair-blowout.jpg";
   }
 
+  if (cat === "ACADEMY" || /student|course|academy|training/.test(name)) {
+    return "/images/salon-interior.jpg";
+  }
+
   return undefined;
 }
 

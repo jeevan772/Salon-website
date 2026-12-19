@@ -11,7 +11,9 @@ export function getServiceImage(
   const cat = service.category.toUpperCase();
   const name = service.nameEn.toLowerCase();
 
-  if (cat === "SKIN" || /facial|gold|skin|radiance/.test(name)) {
+  // Only fall back when the photo genuinely matches the service type.
+  // Unmatched services cleanly show the gold scissors icon until owner pastes a photo link in /admin.
+  if (cat === "SKIN" && /facial|gold|hydra|radiance/.test(name)) {
     return "/images/gold-facial.jpg";
   }
 
@@ -19,14 +21,18 @@ export function getServiceImage(
     return "/images/luxury-nails.jpg";
   }
 
-  if (cat === "GROOMING" || /fade|beard|mustache|shave/.test(name)) {
+  if (
+    cat === "GROOMING" &&
+    /boys|men|fade|beard|mustache|shave/.test(name) &&
+    !/female|massage|combo|bmh/.test(name)
+  ) {
     return "/images/royal-grooming.jpg";
   }
 
   if (
     cat === "HAIR" &&
-    /cut|blowout|layer|precision|style/.test(name) &&
-    !/balayage|color|keratin/.test(name)
+    /cut|blow\s*dry|blowout|layer|bob|precision/.test(name) &&
+    !/balayage|color|highlight|keratin|smooth|rebond|botox|nano|spa|polish|wash/.test(name)
   ) {
     return "/images/hair-blowout.jpg";
   }

@@ -85,7 +85,9 @@ export function ServicesMenu({
         </div>
 
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter services">
-          {CATEGORIES.map((cat) => (
+          {CATEGORIES.filter(
+            (cat) => cat === "ALL" || services.some((s) => s.category === cat)
+          ).map((cat) => (
             <button
               key={cat}
               type="button"

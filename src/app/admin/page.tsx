@@ -491,9 +491,9 @@ export default function AdminDashboardPage() {
         </button>
 
         <div className="luxury-card w-full max-w-sm rounded-3xl border border-[#DFB775]/35 p-6 sm:p-8">
-          <div className="flex items-center justify-center gap-2.5">
-            <Lock className="h-5 w-5 text-[#DFB775]" />
-            <h1 className="font-display text-xl font-bold tracking-[0.16em] text-white sm:text-2xl">
+          <div className="flex items-center justify-center gap-2">
+            <Lock className="h-4 w-4 shrink-0 text-[#DFB775] sm:h-5 sm:w-5" />
+            <h1 className="font-display whitespace-nowrap text-base font-bold tracking-[0.12em] text-white min-[380px]:text-lg sm:text-xl sm:tracking-[0.16em]">
               THE LOOKS ADMIN
             </h1>
           </div>
@@ -537,7 +537,9 @@ export default function AdminDashboardPage() {
             <button
               type="submit"
               disabled={loggingIn || !password}
-              className="gold-btn flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3 text-xs font-bold uppercase tracking-[0.2em] disabled:opacity-60"
+              className={`gold-btn flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-3 text-xs font-bold disabled:opacity-60 ${
+                pa ? "tracking-normal text-sm" : "uppercase tracking-[0.2em]"
+              }`}
             >
               {loggingIn && <Loader2 className="h-4 w-4 animate-spin" />}
               {pa ? "ਲਾਗਇਨ ਕਰੋ" : "SIGN IN"}

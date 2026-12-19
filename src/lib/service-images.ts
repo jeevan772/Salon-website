@@ -32,3 +32,13 @@ export function getServiceImage(
 
   return undefined;
 }
+
+/**
+ * Picks optimal object-position so faces/hairstyles/nails are centered cleanly.
+ */
+export function getServiceImagePosition(imageUrl: string): string {
+  if (imageUrl.includes("luxury-nails")) return "object-center";
+  if (imageUrl.includes("salon-interior")) return "object-center";
+  if (imageUrl.includes("royal-grooming")) return "object-[50%_20%]";
+  return "object-[50%_18%]";
+}

@@ -111,7 +111,7 @@ export function HeroScroll({ lang, onBookClick }: HeroScrollProps) {
           <button
             type="button"
             onClick={onBookClick}
-            className="cursor-pointer rounded-full border border-[#DFB775] bg-[#DFB775] px-7 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B0B0C] shadow-[0_10px_30px_rgba(223,183,117,0.22)] transition hover:bg-[#F3D59B] active:scale-[0.98] sm:px-8 sm:text-xs"
+            className="gold-btn cursor-pointer rounded-full border border-[#F6DCA7]/70 px-7 py-3 text-[11px] font-bold uppercase tracking-[0.22em] transition active:scale-[0.97] sm:px-9 sm:text-xs"
           >
             {t.cta}
           </button>

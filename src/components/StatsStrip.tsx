@@ -8,7 +8,7 @@ export function StatsStrip({ lang }: { lang: Lang }) {
   const stats = copy[lang].stats;
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-12">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {stats.map((item, idx) => (
           <motion.div
@@ -17,12 +17,16 @@ export function StatsStrip({ lang }: { lang: Lang }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.45, delay: idx * 0.06 }}
-            className="rounded-2xl border border-[#DFB775]/20 bg-[#151517]/80 px-4 py-5 text-center sm:px-6 sm:py-6"
+            className="luxury-card group relative overflow-hidden rounded-2xl border border-[#DFB775]/25 px-4 py-5 text-center backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[#DFB775]/55 sm:px-6 sm:py-6"
           >
+            <span
+              className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#F6DCA7]/60 to-transparent"
+              aria-hidden="true"
+            />
             <p className="font-display text-2xl font-bold gold-gradient-text sm:text-3xl">
               {item.value}
             </p>
-            <p className="mt-1 text-[11px] font-medium tracking-[0.08em] text-white/65 sm:text-xs">
+            <p className="mt-1.5 text-[11px] font-medium tracking-[0.1em] text-white/68 sm:text-xs">
               {item.label}
             </p>
           </motion.div>

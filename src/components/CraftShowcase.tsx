@@ -85,7 +85,7 @@ export function CraftShowcase({ lang }: { lang: Lang }) {
       <p className="text-[10px] font-semibold tracking-[0.3em] text-[#DFB775] sm:text-[11px] sm:tracking-[0.34em]">
         {t.eyebrow}
       </p>
-      <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-5xl">
+      <h2 className="font-display mt-2 text-2xl font-bold tracking-wide gold-gradient-text sm:text-5xl">
         {t.title}
       </h2>
       <p className="mt-2 text-xs text-white/60 sm:text-sm">{t.hint}</p>
@@ -101,8 +101,9 @@ export function CraftShowcase({ lang }: { lang: Lang }) {
         className="relative mx-auto mt-8 h-[280px] w-full max-w-3xl cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-3xl border border-[#DFB775]/40 sm:mt-10 sm:h-[400px] lg:h-[430px]"
       >
         {/* AFTER Layer */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#5f4318] via-[#271d0f] to-[#0b0b0c]">
-          <div className="h-32 w-32 rounded-full bg-[radial-gradient(circle,#F3D59B_0%,#DFB775_30%,transparent_72%)] opacity-85 blur-sm sm:h-44 sm:w-44" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_55%_45%,#6e4d1b_0%,#2b1f0f_48%,#0a090b_100%)]">
+          <div className="h-36 w-36 rounded-full bg-[radial-gradient(circle,#faecc8_0%,#DFB775_32%,transparent_72%)] opacity-90 blur-sm sm:h-48 sm:w-48" />
+          <div className="pointer-events-none absolute inset-3 rounded-[1.15rem] border border-[#F6DCA7]/22" aria-hidden="true" />
           <span className="font-display mt-4 text-base tracking-[0.2em] text-[#F3D59B] sm:text-xl">
             LUMINOUS FINISH
           </span>
